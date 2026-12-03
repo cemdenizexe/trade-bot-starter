@@ -6,7 +6,7 @@
 
 > **Yatırım tavsiyesi değildir.** Buradaki her şey öğrenmek ve geliştirmek içindir. Komisyon, slippage ve overfit hesaba katıldığında stratejilerin çoğu para kaybettirir. Önce paper trading yap, sonra sadece kaybetmeyi göze alabileceğin parayı riske at.
 
-**Bu liste nasıl kontrol edildi (2026-12-02, güncelleme 2026-12-03):** Aşağıdaki her GitHub repo'sunun var olduğu doğrulandı; lisansı ve son commit tarihi repo'nun kendisinden okundu. "Son commit", o tarihte varsayılan branch'teki son commit'in tarihidir.
+**Bu liste nasıl kontrol edildi (son tam kontrol: 2026-12-03):** Aşağıdaki her GitHub repo'sunun var olduğu doğrulandı; lisansı ve son commit tarihi repo'nun kendisinden okundu, her açıklama projenin kendi README'siyle karşılaştırıldı. "Son commit", o gün varsayılan branch'teki son commit'in tarihidir. Projeler hızlı değişiyor: güvenmeden önce repo'ya bak.
 
 ---
 
@@ -26,6 +26,7 @@
 - [Piyasa verisi siteleri](#piyasa-verisi-siteleri)
 - [Makaleler ve derleme listeler](#makaleler-ve-derleme-listeler)
 - [Doğrulama kontrol listesi](#doğrulama-kontrol-listesi)
+- [Herhangi bir bot'u çalıştırmadan önce güvenlik kontrol listesi](#herhangi-bir-botu-çalıştırmadan-önce-güvenlik-kontrol-listesi)
 - [Saha notları: bot geliştirirken öğrenilen dersler](#saha-notları-bot-geliştirirken-öğrenilen-dersler)
 - [Sosyal medyadaki trading içeriklerinde uyarı işaretleri](#sosyal-medyadaki-trading-içeriklerinde-uyarı-işaretleri)
 - [Proje fikirleri](#proje-fikirleri)
@@ -63,11 +64,11 @@ Kaynakların çoğu iki işten birine hizmet eder:
 
 | Gün | Kaynak | Ne kazandırır |
 |---|---|---|
-| 1 | [Quantra: Kantitatif Finans ve Trading Stratejileri (YouTube playlist)](https://www.youtube.com/watch?v=7Ga8pSlsr8A&list=PLvoal9WEcFgIJXRLQrszAnSXDdiC5Sh9W) | Kantitatif trading nedir |
+| 1 | [Quantra: For Beginners in Quantitative Trading (YouTube playlist)](https://www.youtube.com/watch?v=7Ga8pSlsr8A&list=PLvoal9WEcFgIJXRLQrszAnSXDdiC5Sh9W) | Kantitatif trading nedir. 1. gün ilk videoları izle; playlist'te 35 video var. |
 | 2–3 | [freeCodeCamp: Algorithmic Trading Using Python, tam kurs](https://www.youtube.com/watch?v=xfzGZB4HhEE) ([makale](https://www.freecodecamp.org/news/algorithmic-trading-using-python-course/), [kod](https://github.com/nickmccullum/algorithmic-trading-python)) | Python ile eşit ağırlıklı S&P 500 fonu, momentum stratejisi ve value taraması |
-| 4 | [Quantra: Introduction to Machine Learning for Trading (ücretsiz kurs)](https://quantra.quantinsti.com/course/introduction-to-machine-learning-for-trading) | Piyasa verisine uygulanan supervised ML modelleri |
+| 4 | [Quantra: Introduction to Machine Learning and AI for Trading (ücretsiz kurs)](https://quantra.quantinsti.com/course/introduction-to-machine-learning-for-trading) | Supervised, unsupervised ve reinforcement learning'in piyasa verisine nasıl uygulandığı |
 | 5–6 | Kendi projen | Bir hisse evreni seç, momentum stratejisi kur, backtest et, sonra [doğrulama kontrol listesini](#doğrulama-kontrol-listesi) uygula |
-| 7 | [Jane Street Real-Time Market Data Forecasting (Kaggle)](https://www.kaggle.com/competitions/jane-street-real-time-market-data-forecasting) | Gerçek (anonimleştirilmiş) üretim verisi ve en iyi çözümlerin açıklamaları |
+| 7 | [Jane Street Real-Time Market Data Forecasting (Kaggle)](https://www.kaggle.com/competitions/jane-street-real-time-market-data-forecasting) | Gerçek piyasa verisiyle bir tahmin görevi; quant ML'e iyi bir ilk adım |
 
 > ⚠️ freeCodeCamp kursu, 31 Ağustos 2024'te kapanan **IEX Cloud** API'sini kullanıyor. Takip ederken başka bir veri kaynağına geç (prototip için yfinance ya da broker'ının API'si).
 
@@ -77,12 +78,12 @@ Kaynakların çoğu iki işten birine hizmet eder:
 
 | Proje | Ne yapar | Lisans | Son commit |
 |---|---|---|---|
-| [freqtrade/freqtrade](https://github.com/freqtrade/freqtrade) | Kripto bot'u: strateji geliştirme, backtest, hiperparametre optimizasyonu, canlı işlem ve Telegram kontrolü. İçinde **FreqAI** var: periyodik olarak yeniden eğitilen adaptif ML modelleri için bir modül. | GPL-3.0 | 2026-11-30 |
+| [freqtrade/freqtrade](https://github.com/freqtrade/freqtrade) | Kripto bot'u: strateji geliştirme, backtest, hiperparametre optimizasyonu, canlı işlem ve Telegram kontrolü. İçinde **FreqAI** var: periyodik olarak yeniden eğitilen adaptif ML modelleri için bir modül. | GPL-3.0 | 2026-12-03 |
 | [hummingbot/hummingbot](https://github.com/hummingbot/hummingbot) | Birçok merkezi ve merkeziyetsiz borsada market making ve arbitraj | Apache-2.0 | 2026-11-18 |
-| [nautechsystems/nautilus_trader](https://github.com/nautechsystems/nautilus_trader) | Çekirdeği Rust, stratejileri Python olan event-driven platform. **Backtest'te ve canlıda aynı strateji kodu çalışır**; backtest ile canlı arasındaki bir dizi hata sınıfını ortadan kaldırır. | LGPL-3.0 | 2026-12-01 |
-| [QuantConnect/Lean](https://github.com/QuantConnect/Lean) | QuantConnect'in açık kaynak motoru (C#); stratejiler Python ya da C#; hisse, opsiyon, futures, kripto | Apache-2.0 | 2026-12-01 |
-| [jesse-ai/jesse](https://github.com/jesse-ai/jesse) | Sade sözdizimli, kripto stratejileri araştırmak ve backtest etmek için Python framework'ü | MIT | 2026-11-30 |
-| [Lumiwealth/lumibot](https://github.com/Lumiwealth/lumibot) | Strateji yaz, backtest et, canlıya al; hisselere uygun; Alpaca dahil broker entegrasyonları (tam liste için dokümanına bak) | GPL-3.0 | 2026-12-01 |
+| [nautechsystems/nautilus_trader](https://github.com/nautechsystems/nautilus_trader) | Çekirdeği Rust, stratejileri Python olan event-driven platform. **Backtest'te ve canlıda aynı strateji kodu çalışır**; backtest ile canlı arasındaki bir dizi hata sınıfını ortadan kaldırır. | LGPL-3.0 | 2026-12-03 |
+| [QuantConnect/Lean](https://github.com/QuantConnect/Lean) | QuantConnect'in açık kaynak motoru (C#); stratejiler Python ya da C#; hisse, opsiyon, futures, kripto | Apache-2.0 | 2026-12-02 |
+| [jesse-ai/jesse](https://github.com/jesse-ai/jesse) | Sade sözdizimli, kripto stratejileri araştırmak ve backtest etmek için Python framework'ü | MIT | 2026-12-03 |
+| [Lumiwealth/lumibot](https://github.com/Lumiwealth/lumibot) | Strateji yaz (AI ajanları dahil), backtest et, canlıya al; Alpaca, Interactive Brokers, Schwab, Tradier, Kalshi, Polymarket ve CCXT üzerinden kripto borsaları için entegrasyonlar | GPL-3.0 | 2026-12-02 |
 | [Drakkar-Software/OctoBot](https://github.com/Drakkar-Software/OctoBot) | Web arayüzlü, hazır stratejili kripto bot'u | GPL-3.0 | 2026-11-19 |
 | [alexanderwanyoike/the0](https://github.com/alexanderwanyoike/the0) | Self-hosted trading motoru (Docker/Kubernetes); bot'lar container olarak çalışır; AI coding ajanlarının bot'ları deploy ve debug edebilmesi için MCP server'ı var | Apache-2.0 | 2026-11-30 |
 | [asavinov/intelligent-trading-bot](https://github.com/asavinov/intelligent-trading-bot) | ML tabanlı trading sinyalleri üretip Telegram'a gönderir | MIT | 2026-11-29 |
@@ -102,14 +103,13 @@ Kaynakların çoğu iki işten birine hizmet eder:
 
 | Proje | Ne yapar | Lisans | Son commit |
 |---|---|---|---|
-| [TauricResearch/TradingAgents](https://github.com/TauricResearch/TradingAgents) | Bir trading şirketini simüle eden çok ajanlı LLM framework'ü: analistler, bull/bear araştırmacıları, trader ve risk yöneticisi | Apache-2.0 | 2026-11-25 |
-| [HKUDS/Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) | Kişisel trading ajanı: araştırma, backtest ve veri araçları (SEC bildirimleri dahil) | MIT | 2026-12-01 |
-| [galleonlabs/hypergrok-trading-desk](https://github.com/galleonlabs/hypergrok-trading-desk) | AI ajanları için 7 rollü Hyperliquid trading desk'i; **sadece bir rol emir verebilir, o da onaylanmış ticket'larla** | MIT | 2026-12-01 |
+| [TauricResearch/TradingAgents](https://github.com/TauricResearch/TradingAgents) | Terminalde ajan tabanlı finans araştırması: ana ajan araştırmayı planlar ve uzman ajanlara (hisse araştırması, makro strateji, quant araştırma, risk analizi) iş dağıtır; cevaptaki her rakam kaynağını gösterir. OpenAI, Anthropic, Google, DeepSeek, OpenRouter ya da kendi sunucundaki modellerle çalışır. ⚠️ Hızlı kurulum komutu bir script'i doğrudan `sh`'a aktarıyor: önce script'i oku. | Apache-2.0 | 2026-11-25 |
+| [HKUDS/Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) | Kişisel trading ajanı: araştırma, backtest ve veri araçları (SEC bildirimleri dahil) | MIT | 2026-12-03 |
+| [galleonlabs/hypergrok-trading-desk](https://github.com/galleonlabs/hypergrok-trading-desk) | AI ajanları için 7 rollü Hyperliquid trading desk'i; **sadece bir rol emir verebilir, o da onaylanmış ticket'larla** | MIT | 2026-12-02 |
 | [TraderAlice/OpenAlice](https://github.com/TraderAlice/OpenAlice) | Coding ajanlarını yerel trading ajanlarına çevirir; emirler git benzeri stage → commit → push onay akışından geçer | AGPL-3.0 | 2026-11-22 |
 | [GiacomoGhi/ath-quant-desk](https://github.com/GiacomoGhi/ath-quant-desk) | AI ile yönetilen sistematik bir desk için rol playbook'ları: stratejiyi yazan onu doğrulamaz, hold-out verisi strateji kesinleşene kadar mühürlü kalır. Replay dashboard'u var. AlgoTradingHub gerektirir. | MIT | 2026-11-20 |
 | [chrisworsey55/atlas-gic](https://github.com/chrisworsey55/atlas-gic) | Ajanlar piyasa geri bildirimine göre kendi prompt'larını yeniden yazar ("prompt'lar ağırlık, Sharpe loss function"). README ayrıca ücretli bir platformun tanıtımını yapıyor. | MIT | 2026-09-22 |
 | [Superior-Trade/trading-terminal](https://github.com/Superior-Trade/trading-terminal) | Hyperliquid terminali: piyasa beklentini grafiğe çiz, ajan bunu bir kuruluma çevirip Freqtrade stratejisini yazar | Apache-2.0 | 2026-09-19 |
-| [tradesdontlie/tradingview-mcp](https://github.com/tradesdontlie/tradingview-mcp) | Claude Code'u TradingView Desktop'a bağlar (grafikler, Pine Script, replay). ⚠️ Gayriresmi; güncellemelerle bozulabilir ve TradingView'un kullanım koşullarıyla çelişebilir. | MIT | 2026-07-28 |
 | [666ghj/MiroFish](https://github.com/666ghj/MiroFish) | Senaryo tahmini için çok ajanlı "sürü" (swarm) simülasyon motoru | AGPL-3.0 | 2026-10-02 |
 | [zadescoxp/calibrain-harness](https://github.com/zadescoxp/calibrain-harness) | Modelin her tahminini gerçek piyasa sonucuna karşı puanlar; sadece demo/testnet hesaplar (Bybit) | MIT | 2026-12-01 |
 
@@ -118,7 +118,7 @@ Kaynakların çoğu iki işten birine hizmet eder:
 | Proje | Ne yapar | Lisans | Son commit |
 |---|---|---|---|
 | [microsoft/qlib](https://github.com/microsoft/qlib) | AI odaklı quant araştırma platformu: veri, faktörler, modeller ve backtest tek pipeline'da | MIT | 2026-10-08 |
-| [AI4Finance-Foundation/FinRL](https://github.com/AI4Finance-Foundation/FinRL) | Finans için deep reinforcement learning framework'ü | MIT | 2026-11-27 |
+| [AI4Finance-Foundation/FinRL](https://github.com/AI4Finance-Foundation/FinRL) | Finans için deep reinforcement learning framework'ü. README'si canlı işlem ve üretim kullanımı için [FinRL-X / FinRL-Trading](https://github.com/AI4Finance-Foundation/FinRL-Trading) (Apache-2.0) reposunu öneriyor. | MIT | 2026-11-27 |
 | [tensortrade-org/tensortrade](https://github.com/tensortrade-org/tensortrade) | RL ajanlarını trading için eğit ("al ve tut stratejisini yenebilirler mi?") | Apache-2.0 | 2026-02-09 |
 | [shiyu-coder/Kronos](https://github.com/shiyu-coder/Kronos) | Mumları token'a çevirip sonrakileri tahmin eden foundation model; bir LLM'in sonraki kelimeyi tahmin etmesi gibi. Araştırma modelidir, sinyal değil. | MIT | 2026-04-13 |
 
@@ -126,9 +126,9 @@ Kaynakların çoğu iki işten birine hizmet eder:
 
 | Proje | Ne yapar | Lisans | Son commit |
 |---|---|---|---|
-| [bashtage/arch](https://github.com/bashtage/arch) | GARCH volatilite modelleri ve **Hansen'in SPA testi**: çok sayıda strateji arasından en iyisinin şanstan iyi olup olmadığını test eder | Serbest (NCSA tarzı) | 2026-12-01 |
+| [bashtage/arch](https://github.com/bashtage/arch) | GARCH volatilite modelleri ve **Hansen'in SPA testi**: çok sayıda strateji arasından en iyisinin şanstan iyi olup olmadığını test eder | Serbest (NCSA tarzı) | 2026-12-03 |
 | [scikit-learn-contrib/MAPIE](https://github.com/scikit-learn-contrib/MAPIE) | Conformal prediction: herhangi bir ML modelinin tahminine istatistiksel garantili bir aralık ekler; model belirsizken pozisyonu küçültmeyi sağlar | BSD-3-Clause | 2026-11-30 |
-| [skfolio/skfolio](https://github.com/skfolio/skfolio) | scikit-learn uyumlu portföy optimizasyonu (mean-variance, risk parity, hiyerarşik clustering) | BSD-3-Clause | 2026-12-01 |
+| [skfolio/skfolio](https://github.com/skfolio/skfolio) | scikit-learn uyumlu portföy optimizasyonu (mean-variance, risk parity, hiyerarşik clustering) | BSD-3-Clause | 2026-12-02 |
 | [MilesCranmer/PySR](https://github.com/MilesCranmer/PySR) | Symbolic regression: verine uyan formülün kendisini arar | Apache-2.0 | 2026-11-23 |
 | [X-DataInitiative/tick](https://github.com/X-DataInitiative/tick) | Zamana bağlı istatistiksel modeller, özellikle Hawkes process (olayların başka olayları tetiklemesi, örneğin order flow) | BSD-3-Clause | 2026-11-10 |
 
@@ -136,9 +136,9 @@ Kaynakların çoğu iki işten birine hizmet eder:
 
 | Proje | Ne yapar | Lisans | Son commit |
 |---|---|---|---|
-| [ccxt/ccxt](https://github.com/ccxt/ccxt) | 100'den fazla kripto borsası için tek ortak API; birçok bot arka planda bunu kullanır | MIT | 2026-12-01 |
-| [Polymarket/py-clob-client](https://github.com/Polymarket/py-clob-client) | Polymarket emir defteri (CLOB) API'si için resmi Python istemcisi | MIT | 2026-05-25 |
-| [Polymarket/clob-client](https://github.com/Polymarket/clob-client) | Aynı API için resmi TypeScript istemcisi | MIT | 2026-05-25 |
+| [ccxt/ccxt](https://github.com/ccxt/ccxt) | 100'den fazla kripto borsası için tek ortak API; birçok bot arka planda bunu kullanır | MIT | 2026-12-03 |
+| [Polymarket/py-sdk](https://github.com/Polymarket/py-sdk) | Polymarket'in resmi, birleşik Python SDK'sı: herkese açık veri, hesap, işlem ve cüzdan akışları. ⚠️ Arşivlenen `py-clob-client`'ın yerini alıyor; eski istemcinin kendi README'sine göre artık çalışmıyor. | MIT | 2026-12-02 |
+| [Polymarket/ts-sdk](https://github.com/Polymarket/ts-sdk) | Resmi TypeScript SDK'sı; arşivlenen `clob-client`'ın yerini alıyor | MIT | 2026-12-02 |
 | [Polymarket/agents](https://github.com/Polymarket/agents) | Polymarket'in AI ajanı geliştirme framework'ü. ⚠️ Son commit 2024-11. | MIT | 2024-11-05 |
 | [ranaroussi/yfinance](https://github.com/ranaroussi/yfinance) | Yahoo Finance verisi. ⚠️ Resmi değil (Yahoo'yu kazıyor), bozulabilir; prototip için uygun, üretimde riskli. | Apache-2.0 | 2026-11-28 |
 | [alpacahq/alpaca-py](https://github.com/alpacahq/alpaca-py) | Alpaca'nın resmi Python SDK'sı: ABD hisse işlemi (paper trading hesabı dahil) ve piyasa verisi | Apache-2.0 | 2026-12-01 |
@@ -163,16 +163,16 @@ Tek satır kod yazmadan önce bilinmesi gereken resmi dokümanlar ve ücretsiz v
 | [SEC `company_tickers.json`](https://www.sec.gov/files/company_tickers.json) | Ticker → CIK eşlemesi; her EDGAR API çağrısında gereken anahtar |
 | [Telegram Bot API](https://core.telegram.org/bots/api) | Bot'tan telefona sinyal ve uyarı göndermenin en yaygın yolu |
 
-> **Zor yoldan öğrenilmiş veri formatı tuzakları:** Binance `aggTrades`'te `is_buyer_maker=true`, agresif tarafın **satıcı** olduğu anlamına gelir; başlık satırları yeni arşiv dosyalarında var, eskilerde yok; futures `metrics` dosyalarında zaman damgası kuralları dosyadan dosyaya değişiyor ve bu, open interest feature'larına sessizce gelecek verisi sızdırabilir. Bybit likidasyon akışında taraf alanı **likide edilen pozisyonun** tarafıdır; Binance'teki emir tarafının tam tersi.
+> **Zor yoldan öğrenilmiş veri formatı tuzakları:** Binance `aggTrades`'te `is_buyer_maker=true`, agresif tarafın **satıcı** olduğu anlamına gelir; başlık satırları yeni arşiv dosyalarında var, eskilerde yok; spot verisinde zaman damgaları 1 Ocak 2025'ten itibaren milisaniyeden mikrosaniyeye geçiyor; futures `metrics` dosyalarında zaman damgası kuralları dosyadan dosyaya değişiyor ve bu, open interest feature'larına sessizce gelecek verisi sızdırabilir. Bybit likidasyon akışında taraf alanı **likide edilen pozisyonun** tarafıdır; Binance'teki emir tarafının tam tersi.
 
 ## Dashboard'lar ve terminaller
 
 | Proje | Ne yapar | Lisans | Son commit |
 |---|---|---|---|
 | [ErTasselli/OpenTerminal](https://github.com/ErTasselli/OpenTerminal) | Sadece ücretsiz, herkese açık piyasa verisiyle çalışan, klavyeyle kullanılan terminal tarzı dashboard; veri kaynakları için yedek zinciri var | MIT | 2026-10-06 |
-| [Open-Dev-Society/OpenStock](https://github.com/Open-Dev-Society/OpenStock) | Açık kaynak hisse dashboard'u (Next.js, Finnhub verisi, TradingView widget'ları) | AGPL-3.0 | 2026-12-01 |
+| [Open-Dev-Society/OpenStock](https://github.com/Open-Dev-Society/OpenStock) | Açık kaynak hisse dashboard'u (Next.js, Finnhub verisi, TradingView widget'ları) | AGPL-3.0 | 2026-12-02 |
 | [Fincept-Corporation/FinceptTerminal](https://github.com/Fincept-Corporation/FinceptTerminal) | Açık kaynak finans terminali; ücretli bir Enterprise sürümü de var | AGPL-3.0 | 2026-11-19 |
-| [cvxv666/fomo-robinhood-radar](https://github.com/cvxv666/fomo-robinhood-radar) | İyi performans gösteren trader'ların ne aldığını takip eder, sinyalleri FOLLOW / WATCH / DROP olarak etiketler. Kullanmadan önce CI durumuna bak. | MIT | 2026-10-06 |
+| [cvxv666/fomo-robinhood-radar](https://github.com/cvxv666/fomo-robinhood-radar) | Robinhood Chain'de takip etmeye değer fomo.family trader'larını bulur, sinyalleri FOLLOW / WATCH / DROP olarak etiketler. ⚠️ Kurulumu tarayıcı oturumunu bir sunucuya aktarmanı istiyor: o script'leri anlamadan çalıştırma. | MIT | 2026-10-06 |
 
 ---
 
@@ -183,7 +183,7 @@ Tek satır kod yazmadan önce bilinmesi gereken resmi dokümanlar ve ücretsiz v
 | Site | Ne sunar |
 |---|---|
 | [SEC EDGAR](https://www.sec.gov/edgar) | ABD şirketlerinin resmi bildirimleri: 10-K, 10-Q, Form 4 insider işlemleri. `data.sec.gov` adresinde ücretsiz JSON API (açıklayıcı bir `User-Agent` gönder; saniyede en fazla 10 istek). |
-| [FRED](https://fred.stlouisfed.org) | Yüz binlerce makro seri (faiz, enflasyon, istihdam), ücretsiz API key. Backtest'te sonradan yapılan revizyonlardan kaynaklanan look-ahead bias'tan kaçınmak için **ALFRED**'i (ilk yayımlanan değerler) kullan. |
+| [FRED](https://fred.stlouisfed.org) | 127 kaynaktan 850.000'den fazla ekonomik zaman serisi (faiz, enflasyon, istihdam), ücretsiz API key. Backtest'te sonradan yapılan revizyonlardan kaynaklanan look-ahead bias'tan kaçınmak için **ALFRED**'i (ilk yayımlanan değerler) kullan. |
 | [Yahoo Finance News](https://finance.yahoo.com/news/) | Piyasa ve şirket haberleri; genelde sentiment girdisi olarak kullanılır. Backtest'te haberin tam yayın zamanını kullan. |
 | [Finviz](https://finviz.com/) | Hisse tarayıcı (screener), heatmap, insider işlemleri |
 | [London Strategic Edge](https://londonstrategicedge.com/) | Geniş ücretsiz geçmiş piyasa verisi arşivi (hisse, makro, tahvil, opsiyon) |
@@ -217,7 +217,7 @@ Tek satır kod yazmadan önce bilinmesi gereken resmi dokümanlar ve ücretsiz v
 - [SSRN](https://papers.ssrn.com/): Finans ve ekonomi makalelerinin ön baskıları, çoğu ücretsiz. "Yeni" bir strateji fikrinin daha önce çalışılıp çalışılmadığını (ve çürütülüp çürütülmediğini) kontrol etmek için iyi bir yer.
 - [paperswithbacktest/awesome-systematic-trading](https://github.com/paperswithbacktest/awesome-systematic-trading): Sistematik trading için kütüphane, belgelenmiş strateji, kitap, video ve kurslardan oluşan büyük bir derleme liste.
 - Tamamını okumaya değer temel makaleler:
-  - Bailey & López de Prado (2014), "The Deflated Sharpe Ratio: Correcting for Selection Bias, Backtest Overfitting and Non-Normality", *Journal of Portfolio Management*.
+  - Bailey & López de Prado (2014), "The Deflated Sharpe Ratio: Correcting for Selection Bias, Backtest Overfitting and Non-Normality", *Journal of Portfolio Management* 40(5), 94–107.
   - Gao, Han, Li & Zhou (2018), "Market intraday momentum", *Journal of Financial Economics* 129(2). S&P 500 ETF'inin ilk yarım saatlik getirisi son yarım saati tahmin ediyor.
   - Heston, Korajczyk & Sadka (2010), "Intraday patterns in the cross-section of stock returns", *Journal of Finance* 65(4).
   - Lou, Polk & Skouras (2019), "A tug of war: overnight versus intraday expected returns", *Journal of Financial Economics* 134(1).
@@ -240,6 +240,19 @@ Backtest bir hipotezdir, kanıt değil. Para riske atmadan önce:
 - [ ] **Gerçekçi maliyetler.** Komisyon, slippage, spread, funding ve gecikmeyi dahil et.
 - [ ] **Backtest = canlı kod.** Backtest'te, paper'da ve canlıda aynı strateji kodunu çalıştır ya da her farkı açıkça listele.
 - [ ] **Win rate'e değil expectancy'ye bak.** Küçük kazançlar ve büyük kayıplarla %70 kazanma oranı yine para kaybettirir. Win rate'i her zaman ortalama kazanç/kayıp ve expectancy ile birlikte raporla.
+
+## Herhangi bir bot'u çalıştırmadan önce güvenlik kontrol listesi
+
+Trading bot'ları paraya ve API key'lere dokunduğu için kötü amaçlı yazılımların en sevdiği kılıflardan biri. Bu listeden (ya da başka bir yerden) bir şey çalıştırmadan önce:
+
+- [ ] **Çalıştırmadan önce oku.** Kurulum script'lerine (`curl … | sh`, npm `postinstall` hook'ları, `setup.py`), açık issue'lara ve son commit'lere bak. Star satın alınabilir; bir repo'nun popüler olması güvenlik incelemesi yapıldığı anlamına gelmez.
+- [ ] **Bir bot'a asla seed phrase'ini ya da ana cüzdanının private key'ini verme.** Sadece kaybetmeyi göze alabileceğin parayı tutan ayrı bir cüzdan kullan.
+- [ ] **Borsa API key'lerini kilitle.** Sadece işlem izni, para çekme kapalı, borsa izin veriyorsa IP kısıtlaması, her bot için ayrı key. Sızdığından şüphelendiğin anda key'i iptal et.
+- [ ] **Gizli bilgileri git'ten uzak tut.** Key'leri `.gitignore`'da olan bir `.env` dosyasına koy, sadece isimleri içeren bir `.env.example` commit'le ve repo'larında GitHub'ın secret scanning ve push protection özelliklerini aç.
+- [ ] **Güvenmediğin kodu izole et.** Container ya da sanal makinede, önce testnet ya da paper hesapta çalıştır.
+- [ ] **Taklitlere dikkat et.** Adı bir harf değiştirilmiş paketler (typosquatting) ve kopyalanmış fork'lar yaygın. Resmi repo'dan ve README'de yazan tam paket adıyla kur.
+- [ ] **"Bunu tarayıcı konsoluna yapıştır" bir uyarı işaretidir.** İsteyen araç gerçek olsa bile giriş yapılmış oturumunu karşı tarafa verebilir.
+- [ ] **Kodda kesin limitler koy.** Maksimum pozisyon büyüklüğü, bot'u durduran günlük kayıp limiti ve bunlardan biri tetiklendiğinde uyarı.
 
 ## Saha notları: bot geliştirirken öğrenilen dersler
 
