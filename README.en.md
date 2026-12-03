@@ -6,7 +6,7 @@ A curated, hand-checked starting point for people who want to **build their own 
 
 > **Not financial advice.** Everything here is for learning and building. Most strategies lose money once fees, slippage and overfitting are accounted for. Paper-trade first, then risk only what you can afford to lose.
 
-**How this list was checked (last full check: 2026-12-04):** every GitHub repo below was confirmed to exist, its license and last commit date were read from the repo itself, and each description was compared with the project's own README. "Last commit" is the date of the latest commit on the default branch on that day. Projects change fast: check the repo before you rely on it.
+**How this list was checked (last full check: 2026-12-04):** every GitHub repo below was confirmed to exist, its license and last commit date were read from the repo itself, and each description was compared with the project's own README. "Last commit" is the date of the latest commit on the default branch on that day. Projects change fast: check the repo before you rely on it. Recent changes: [Updates](#updates).
 
 ---
 
@@ -32,6 +32,7 @@ A curated, hand-checked starting point for people who want to **build their own 
 - [Red flags in social media trading content](#red-flags-in-social-media-trading-content)
 - [Project ideas](#project-ideas)
 - [License notes](#license-notes)
+- [Updates](#updates)
 - [Contributing](#contributing)
 
 ---
@@ -342,6 +343,20 @@ Licenses matter if you copy code into your own product:
 - **Apache-2.0 + Commons Clause** (vectorbt): free to use, but you may not sell a product or service whose value comes substantially from it.
 
 This is a summary, not legal advice. Read each project's license.
+
+## Updates
+
+Changes to the list, newest first. Details are in the commit history.
+
+| Date | Change |
+|---|---|
+| 2026-12-04 | Full check: all 45 repos and 38 links re-checked. Updated PySR's new home (astroautomata/PySR), two last-commit dates and the UpsideOnly description. |
+| 2026-12-04 | Removed prediction-market platforms and related suggestions: they are blocked in Türkiye and treated as illegal betting there. |
+| 2026-12-04 | The main page is now Turkish; this English version moved to README.en.md. |
+| 2026-12-03 | New section: [Where to find strategy ideas](#where-to-find-strategy-ideas) (SSRN, arXiv, Google Scholar, Quantpedia, search operators, TradingView). |
+| 2026-12-03 | Check pass: dropped a deleted repo, updated archived clients, fixed descriptions, added the [safety checklist](#safety-checklist-before-running-any-bot). |
+| 2026-12-03 | Added exchange, broker and data APIs, SDKs, field notes and key papers. |
+| 2026-12-02 | First version: frameworks, AI desks, quant libraries, data sources, learning plan. |
 
 ## Contributing
 

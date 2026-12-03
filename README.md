@@ -6,7 +6,7 @@
 
 > **Yatırım tavsiyesi değildir.** Buradaki her şey öğrenmek ve geliştirmek içindir. Komisyon, slippage ve overfit hesaba katıldığında stratejilerin çoğu para kaybettirir. Önce paper trading yap, sonra sadece kaybetmeyi göze alabileceğin parayı riske at.
 
-**Bu liste nasıl kontrol edildi (son tam kontrol: 2026-12-04):** Aşağıdaki her GitHub repo'sunun var olduğu doğrulandı; lisansı ve son commit tarihi repo'nun kendisinden okundu, her açıklama projenin kendi README'siyle karşılaştırıldı. "Son commit", o gün varsayılan branch'teki son commit'in tarihidir. Projeler hızlı değişiyor: güvenmeden önce repo'ya bak.
+**Bu liste nasıl kontrol edildi (son tam kontrol: 2026-12-04):** Aşağıdaki her GitHub repo'sunun var olduğu doğrulandı; lisansı ve son commit tarihi repo'nun kendisinden okundu, her açıklama projenin kendi README'siyle karşılaştırıldı. "Son commit", o gün varsayılan branch'teki son commit'in tarihidir. Projeler hızlı değişiyor: güvenmeden önce repo'ya bak. Son değişiklikler: [Güncellemeler](#güncellemeler).
 
 ---
 
@@ -32,6 +32,7 @@
 - [Sosyal medyadaki trading içeriklerinde uyarı işaretleri](#sosyal-medyadaki-trading-içeriklerinde-uyarı-işaretleri)
 - [Proje fikirleri](#proje-fikirleri)
 - [Lisans notları](#lisans-notları)
+- [Güncellemeler](#güncellemeler)
 - [Katkıda bulunma](#katkıda-bulunma)
 
 ---
@@ -342,6 +343,20 @@ Kodu kendi ürününe kopyalayacaksan lisanslar önemlidir:
 - **Apache-2.0 + Commons Clause** (vectorbt): Kullanımı ücretsiz, ama değeri büyük ölçüde ondan gelen bir ürünü ya da hizmeti satamazsın.
 
 Bu bir özettir, hukuki tavsiye değildir. Her projenin lisansını oku.
+
+## Güncellemeler
+
+Listedeki değişiklikler, en yenisi üstte. Ayrıntılar commit geçmişinde.
+
+| Tarih | Değişiklik |
+|---|---|
+| 2026-12-04 | Tam kontrol: 45 repo ve 38 link yeniden kontrol edildi. PySR'ın yeni adresi (astroautomata/PySR), iki son commit tarihi ve UpsideOnly açıklaması güncellendi. |
+| 2026-12-04 | Tahmin piyasası (prediction market) platformları ve bunlarla ilgili öneriler çıkarıldı: Türkiye'de erişime kapalılar ve yasa dışı bahis kapsamında değerlendiriliyorlar. |
+| 2026-12-04 | Ana sayfa Türkçe oldu; İngilizce sürüm artık [README.en.md](README.en.md). |
+| 2026-12-03 | Yeni bölüm: [Strateji fikirleri nerede bulunur](#strateji-fikirleri-nerede-bulunur) (SSRN, arXiv, Google Scholar, Quantpedia, arama operatörleri, TradingView). |
+| 2026-12-03 | Kontrol: silinen bir repo çıkarıldı, arşive alınan istemciler güncellendi, açıklamalar düzeltildi, [güvenlik kontrol listesi](#herhangi-bir-botu-çalıştırmadan-önce-güvenlik-kontrol-listesi) eklendi. |
+| 2026-12-03 | Borsa, broker ve veri API'leri, SDK'lar, saha notları ve temel makaleler eklendi. |
+| 2026-12-02 | İlk sürüm: framework'ler, AI desk'leri, quant kütüphaneleri, veri kaynakları, öğrenme planı. |
 
 ## Katkıda bulunma
 
