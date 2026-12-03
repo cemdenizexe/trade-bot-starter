@@ -6,7 +6,7 @@
 
 > **Yatırım tavsiyesi değildir.** Buradaki her şey öğrenmek ve geliştirmek içindir. Komisyon, slippage ve overfit hesaba katıldığında stratejilerin çoğu para kaybettirir. Önce paper trading yap, sonra sadece kaybetmeyi göze alabileceğin parayı riske at.
 
-**Bu liste nasıl kontrol edildi (2026-12-02):** Aşağıdaki her GitHub repo'sunun var olduğu doğrulandı; lisansı ve son commit tarihi repo'nun kendisinden okundu. "Son commit", o tarihte varsayılan branch'teki son commit'in tarihidir.
+**Bu liste nasıl kontrol edildi (2026-12-02, güncelleme 2026-12-03):** Aşağıdaki her GitHub repo'sunun var olduğu doğrulandı; lisansı ve son commit tarihi repo'nun kendisinden okundu. "Son commit", o tarihte varsayılan branch'teki son commit'in tarihidir.
 
 ---
 
@@ -21,10 +21,12 @@
 - [Makine öğrenmesi, RL ve tahmin](#makine-öğrenmesi-rl-ve-tahmin)
 - [Quant araştırma ve istatistik](#quant-araştırma-ve-istatistik)
 - [Borsa bağlantısı ve veri kütüphaneleri](#borsa-bağlantısı-ve-veri-kütüphaneleri)
+- [Borsa, broker ve veri API'leri](#borsa-broker-ve-veri-apileri)
 - [Dashboard'lar ve terminaller](#dashboardlar-ve-terminaller)
 - [Piyasa verisi siteleri](#piyasa-verisi-siteleri)
 - [Makaleler ve derleme listeler](#makaleler-ve-derleme-listeler)
 - [Doğrulama kontrol listesi](#doğrulama-kontrol-listesi)
+- [Saha notları: bot geliştirirken öğrenilen dersler](#saha-notları-bot-geliştirirken-öğrenilen-dersler)
 - [Sosyal medyadaki trading içeriklerinde uyarı işaretleri](#sosyal-medyadaki-trading-içeriklerinde-uyarı-işaretleri)
 - [Proje fikirleri](#proje-fikirleri)
 - [Lisans notları](#lisans-notları)
@@ -139,7 +141,29 @@ Kaynakların çoğu iki işten birine hizmet eder:
 | [Polymarket/clob-client](https://github.com/Polymarket/clob-client) | Aynı API için resmi TypeScript istemcisi | MIT | 2026-05-25 |
 | [Polymarket/agents](https://github.com/Polymarket/agents) | Polymarket'in AI ajanı geliştirme framework'ü. ⚠️ Son commit 2024-11. | MIT | 2024-11-05 |
 | [ranaroussi/yfinance](https://github.com/ranaroussi/yfinance) | Yahoo Finance verisi. ⚠️ Resmi değil (Yahoo'yu kazıyor), bozulabilir; prototip için uygun, üretimde riskli. | Apache-2.0 | 2026-11-28 |
+| [alpacahq/alpaca-py](https://github.com/alpacahq/alpaca-py) | Alpaca'nın resmi Python SDK'sı: ABD hisse işlemi (paper trading hesabı dahil) ve piyasa verisi | Apache-2.0 | 2026-12-01 |
+| [hyperliquid-dex/hyperliquid-python-sdk](https://github.com/hyperliquid-dex/hyperliquid-python-sdk) | Hyperliquid borsasının resmi Python SDK'sı | MIT | 2026-11-25 |
+| [rsheftel/pandas_market_calendars](https://github.com/rsheftel/pandas_market_calendars) | Borsa takvimleri (tatiller, erken kapanışlar); hisse bot'u kapalı piyasada "işlem yapmaz" | MIT | 2026-11-25 |
+| [TA-Lib/ta-lib-python](https://github.com/TA-Lib/ta-lib-python) | TA-Lib için Python arayüzü: C ile yazılmış 150'den fazla teknik indikatör | BSD-2-Clause | 2026-11-27 |
 | [lit26/finvizfinance](https://github.com/lit26/finvizfinance) | FinViz verisi: tarama, fundamental, insider işlemleri, haberler. ⚠️ Resmi olmayan kazıyıcı. | MIT | 2026-11-18 |
+
+## Borsa, broker ve veri API'leri
+
+Tek satır kod yazmadan önce bilinmesi gereken resmi dokümanlar ve ücretsiz veri kaynakları.
+
+| Kaynak | Ne sunar |
+|---|---|
+| [Polymarket API dokümanı](https://docs.polymarket.com/api-reference/introduction) | Üç API: **Gamma** (marketler ve event'ler), **Data** (pozisyonlar, işlemler, aktivite, liderlik tabloları) ve **CLOB** (emir defteri, fiyatlar, emirler). Gamma ve Data herkese açık, kimlik doğrulama istemiyor; CLOB'da emir yönetimi kimlik doğrulama gerektiriyor. WebSocket market kanalı emir defterini canlı akıtıyor. Data API'deki kullanıcı bazlı işlemler ve liderlik tabloları, her copy trading bot'unun ham maddesi. |
+| [Binance public data](https://data.binance.vision/) ([GitHub](https://github.com/binance/binance-public-data)) | Ücretsiz geçmiş arşivler: spot ve futures mumları, aggTrades ve futures `metrics` (open interest). API key gerekmez. Arşiv borsadan çıkarılmış sembolleri de tutar; bu da survivorship bias'tan kaçınmaya yardımcı olur. |
+| [Binance Spot Testnet](https://testnet.binance.vision/) | Sahte bakiyelerle emir akışını prova etmek için ücretsiz sandbox |
+| [Bybit V5 API: all-liquidation akışı](https://bybit-exchange.github.io/docs/v5/websocket/public/all-liquidation) | Likidasyonların herkese açık WebSocket akışı |
+| [Hyperliquid API dokümanı](https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/websocket/subscriptions) | Hyperliquid perpetual borsasının REST ve WebSocket API'si |
+| [Alpaca](https://alpaca.markets/) | Trading API'si ve paper trading ortamı olan ABD hisse broker'ı; haberler dahil piyasa verisi API'si |
+| [Massive (eski adıyla Polygon.io)](https://massive.com/) | Hisse, opsiyon, endeks, forex ve kripto için gerçek zamanlı ve geçmiş piyasa verisi. Polygon.io 30 Ekim 2025'te Massive adını aldı; `api.polygon.io` hâlâ `api.massive.com` ile birlikte çalışıyor. |
+| [SEC `company_tickers.json`](https://www.sec.gov/files/company_tickers.json) | Ticker → CIK eşlemesi; her EDGAR API çağrısında gereken anahtar |
+| [Telegram Bot API](https://core.telegram.org/bots/api) | Bot'tan telefona sinyal ve uyarı göndermenin en yaygın yolu |
+
+> **Zor yoldan öğrenilmiş veri formatı tuzakları:** Binance `aggTrades`'te `is_buyer_maker=true`, agresif tarafın **satıcı** olduğu anlamına gelir; başlık satırları yeni arşiv dosyalarında var, eskilerde yok; futures `metrics` dosyalarında zaman damgası kuralları dosyadan dosyaya değişiyor ve bu, open interest feature'larına sessizce gelecek verisi sızdırabilir. Bybit likidasyon akışında taraf alanı **likide edilen pozisyonun** tarafıdır; Binance'teki emir tarafının tam tersi.
 
 ## Dashboard'lar ve terminaller
 
@@ -192,6 +216,12 @@ Kaynakların çoğu iki işten birine hizmet eder:
 
 - [SSRN](https://papers.ssrn.com/): Finans ve ekonomi makalelerinin ön baskıları, çoğu ücretsiz. "Yeni" bir strateji fikrinin daha önce çalışılıp çalışılmadığını (ve çürütülüp çürütülmediğini) kontrol etmek için iyi bir yer.
 - [paperswithbacktest/awesome-systematic-trading](https://github.com/paperswithbacktest/awesome-systematic-trading): Sistematik trading için kütüphane, belgelenmiş strateji, kitap, video ve kurslardan oluşan büyük bir derleme liste.
+- Tamamını okumaya değer temel makaleler:
+  - Bailey & López de Prado (2014), "The Deflated Sharpe Ratio: Correcting for Selection Bias, Backtest Overfitting and Non-Normality", *Journal of Portfolio Management*.
+  - Gao, Han, Li & Zhou (2018), "Market intraday momentum", *Journal of Financial Economics* 129(2). S&P 500 ETF'inin ilk yarım saatlik getirisi son yarım saati tahmin ediyor.
+  - Heston, Korajczyk & Sadka (2010), "Intraday patterns in the cross-section of stock returns", *Journal of Finance* 65(4).
+  - Lou, Polk & Skouras (2019), "A tug of war: overnight versus intraday expected returns", *Journal of Financial Economics* 134(1).
+  - Bunlardan herhangi biriyle işlem yapmadan önce makalenin kendi elde tutma süresini maliyetlerinle karşılaştır: gün içi etkilerin çoğu bireysel yatırımcının gidiş-dönüş maliyetinden küçük.
 
 ---
 
@@ -210,6 +240,25 @@ Backtest bir hipotezdir, kanıt değil. Para riske atmadan önce:
 - [ ] **Gerçekçi maliyetler.** Komisyon, slippage, spread, funding ve gecikmeyi dahil et.
 - [ ] **Backtest = canlı kod.** Backtest'te, paper'da ve canlıda aynı strateji kodunu çalıştır ya da her farkı açıkça listele.
 - [ ] **Win rate'e değil expectancy'ye bak.** Küçük kazançlar ve büyük kayıplarla %70 kazanma oranı yine para kaybettirir. Win rate'i her zaman ortalama kazanç/kayıp ve expectancy ile birlikte raporla.
+
+## Saha notları: bot geliştirirken öğrenilen dersler
+
+Gerçek bot projelerinden, zor yoldan öğrenilmiş dersler. Her biri günlere mal oldu.
+
+- **Önce maliyet kapısını kontrol et.** Her şeyden önce yakalamaya çalıştığın hareketi gidiş-dönüş maliyetle (komisyon + spread + slippage) karşılaştır. Bir proje %0,04–0,10 gidiş-dönüş komisyona karşı %0,033'lük hareketleri hedefliyordu; bu matematiksel olarak imkânsız. R-multiple hesabı yanlış olduğu için kimse fark etmedi. Basit kural: beklenen hareket gidiş-dönüş maliyetin birkaç katı değilse sinyal tetiklenmez.
+- **Bir sinyal gerçek olup yine de ekonomik olmayabilir.** Yüksek işlem sıklığına sahip bir sinyal tüm istatistiksel testleri geçip maliyetlerden sonra yine kaybedebilir. İşlem başına başabaş maliyetini ölç.
+- **Paper fill gerçek fill değildir.** Çoğu paper modu sinyal fiyatından anında doldurur; "%100 fill oranı" piyasayı değil simülatörü ölçer. Emir açıkken piyasanın senin limit fiyatından gerçekten işlem görüp görmediğini ölç.
+- **Limit emirleri adverse selection'a maruz kalır.** Hızlı piyasalarda (özellikle kısa vadeli binary marketlerde) indirimli bir limit alım emri tam da o taraf kaybederken dolma eğilimindedir. Diğer tarafı seçmek bunu çözmez.
+- **Yazılı bir deneme sayısı tut.** Test ettiğin her hipotez, varyant ve grid hücresi, saf gürültünün üretmesi beklenen Sharpe oranını yükseltir. Belgelenmiş bir çalışmada 102 deneme gürültü çıtasını yıllık yaklaşık 3,1 Sharpe'a çıkardı. Çıtayı sadece **yeni veri** ve **önceden kaydedilmiş (pre-registered) bir hipotez** düşürür.
+- **Eleme kriterlerini önceden kaydet.** Fikri reddedecek eşikleri veriye bakmadan önce yaz ve sonradan ayarlama.
+- **Her aramaya bir kontrol ekle.** Adaylarının yanında hiçbir şeyi tahmin edemeyecek bir feature'ı da (örneğin saatin dakikası) puanla. Kontrol de bulguların kadar "iyi" görünüyorsa bulguların bir şey ifade etmiyor.
+- **Çarpık getirilerde bootstrap kullan.** Kaybın −1, kazancın +19 olduğu durumda (ucuz binary opsiyonlar) t-istatistiği yanlış soruya cevap verir. Bootstrap güven aralıkları normallik varsaymaz.
+- **Sonuçları en iyi işlem olmadan da raporla.** Tek bir işlem tüm sonucu taşıyabilir. Toplamı her zaman "en iyi işlemi hariç" diye de yazdır.
+- **Bir bulguya inanmadan önce onu parçala.** Zaman dilimleri, birini-dışarıda-bırak (leave-one-out) ve fiyat bantları: tesadüf parçalanınca işaret değiştirir, gerçek etki işaretini korur, sadece gücü azalır.
+- **Grid başlangıcını tara.** 4 ya da 8 saatlik mumlara geçtiğinde sonuç, gridin hangi saatte başladığına bağlı olabilir. Her fazı yeniden çalıştır; sadece gece yarısı UTC'de çalışıyorsa bu bir artefakttır.
+- **Sadece ileri doldur (forward-fill).** Yavaş güncellenen feature'lar (örneğin 5 dakikalık open interest) yalnızca ileri taşınmalı. Geriye doldurmak ya da interpolasyon, işlem yapılamayacak güzel bir backtest üretir ve hiçbir hata vermez.
+- **Bayat veriyi reddet.** Her sinyale veri kaynağını, verinin geçerli olduğu zamanı ve sinyal anındaki fiyatı yaz; veri çok eskiyse işlem yapma.
+- **Etikete göre eşle, asla sıraya göre değil.** Bir API eşli ID'ler döndürdüğünde (Up/Down sonuç token'ları gibi) onları sonuç etiketlerine göre eşle. Sıraya dayalı bir varsayım bir bot'un tüm işlemlerini ters çevirmişti.
 
 ## Sosyal medyadaki trading içeriklerinde uyarı işaretleri
 

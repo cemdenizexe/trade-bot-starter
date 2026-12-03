@@ -6,7 +6,7 @@ A curated, hand-checked starting point for people who want to **build their own 
 
 > **Not financial advice.** Everything here is for learning and building. Most strategies lose money once fees, slippage and overfitting are accounted for. Paper-trade first, then risk only what you can afford to lose.
 
-**How this list was checked (2026-12-02):** every GitHub repo below was confirmed to exist, and its license and last commit date were read from the repo itself. "Last commit" is the date of the latest commit on the default branch at that time.
+**How this list was checked (2026-12-02, updated 2026-12-03):** every GitHub repo below was confirmed to exist, and its license and last commit date were read from the repo itself. "Last commit" is the date of the latest commit on the default branch at that time.
 
 ---
 
@@ -21,10 +21,12 @@ A curated, hand-checked starting point for people who want to **build their own 
 - [Machine learning, RL and forecasting](#machine-learning-rl-and-forecasting)
 - [Quant research and statistics](#quant-research-and-statistics)
 - [Exchange connectivity and data libraries](#exchange-connectivity-and-data-libraries)
+- [Exchange, broker and data APIs](#exchange-broker-and-data-apis)
 - [Dashboards and terminals](#dashboards-and-terminals)
 - [Market data websites](#market-data-websites)
 - [Papers and curated lists](#papers-and-curated-lists)
 - [Validation checklist](#validation-checklist)
+- [Field notes: lessons from building bots](#field-notes-lessons-from-building-bots)
 - [Red flags in social media trading content](#red-flags-in-social-media-trading-content)
 - [Project ideas](#project-ideas)
 - [License notes](#license-notes)
@@ -139,7 +141,29 @@ Most resources fall into one of two jobs:
 | [Polymarket/clob-client](https://github.com/Polymarket/clob-client) | Official TypeScript client for the same API | MIT | 2026-05-25 |
 | [Polymarket/agents](https://github.com/Polymarket/agents) | Polymarket's framework for building AI agents. ⚠️ Last commit 2024-11. | MIT | 2024-11-05 |
 | [ranaroussi/yfinance](https://github.com/ranaroussi/yfinance) | Yahoo Finance data. ⚠️ Unofficial (scrapes Yahoo), so it can break; fine for prototypes, risky in production. | Apache-2.0 | 2026-11-28 |
+| [alpacahq/alpaca-py](https://github.com/alpacahq/alpaca-py) | Official Python SDK for Alpaca: US stock trading (including a paper-trading account) and market data | Apache-2.0 | 2026-12-01 |
+| [hyperliquid-dex/hyperliquid-python-sdk](https://github.com/hyperliquid-dex/hyperliquid-python-sdk) | Official Python SDK for the Hyperliquid exchange | MIT | 2026-11-25 |
+| [rsheftel/pandas_market_calendars](https://github.com/rsheftel/pandas_market_calendars) | Exchange trading calendars (holidays, early closes) so a stock bot never "trades" on a closed market | MIT | 2026-11-25 |
+| [TA-Lib/ta-lib-python](https://github.com/TA-Lib/ta-lib-python) | Python wrapper for TA-Lib: 150+ technical indicators implemented in C | BSD-2-Clause | 2026-11-27 |
 | [lit26/finvizfinance](https://github.com/lit26/finvizfinance) | FinViz data: screener, fundamentals, insider trades, news. ⚠️ Unofficial scraper. | MIT | 2026-11-18 |
+
+## Exchange, broker and data APIs
+
+Official documentation and free data endpoints worth knowing before you write a line of code.
+
+| Resource | What it offers |
+|---|---|
+| [Polymarket API docs](https://docs.polymarket.com/api-reference/introduction) | Three APIs: **Gamma** (markets and events), **Data** (positions, trades, activity, leaderboards) and **CLOB** (order book, prices, orders). Gamma and Data are public with no authentication; CLOB order management needs authentication. A WebSocket market channel streams the order book. The Data API's per-user trades and leaderboards are the raw material of any copy-trading bot. |
+| [Binance public data](https://data.binance.vision/) ([GitHub](https://github.com/binance/binance-public-data)) | Free historical archives: spot and futures klines, aggTrades, and futures `metrics` (open interest). No API key needed. The archive keeps delisted symbols, which helps avoid survivorship bias. |
+| [Binance Spot Testnet](https://testnet.binance.vision/) | Free sandbox for rehearsing order flow with fake balances |
+| [Bybit V5 API: all-liquidation stream](https://bybit-exchange.github.io/docs/v5/websocket/public/all-liquidation) | Public WebSocket feed of liquidations |
+| [Hyperliquid API docs](https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/websocket/subscriptions) | REST and WebSocket API of the Hyperliquid perpetuals exchange |
+| [Alpaca](https://alpaca.markets/) | US stock broker with a trading API and a paper-trading environment; market data API including news |
+| [Massive (formerly Polygon.io)](https://massive.com/) | Real-time and historical market data for stocks, options, indices, forex and crypto. Polygon.io was renamed Massive on 30 Oct 2025; `api.polygon.io` still works alongside `api.massive.com`. |
+| [SEC `company_tickers.json`](https://www.sec.gov/files/company_tickers.json) | Ticker → CIK mapping, the key you need for every EDGAR API call |
+| [Telegram Bot API](https://core.telegram.org/bots/api) | The usual way to push signals and alerts from a bot to your phone |
+
+> **Data-format traps found the hard way:** in Binance `aggTrades`, `is_buyer_maker=true` means the **seller** was the aggressor; header rows exist in recent archive files but not in older ones; and timestamp conventions in the futures `metrics` files differ between files, which can silently leak future data into open-interest features. In Bybit's liquidation stream, the side field is the side of the **liquidated position**, the opposite convention to Binance's order side.
 
 ## Dashboards and terminals
 
@@ -192,6 +216,12 @@ Most resources fall into one of two jobs:
 
 - [SSRN](https://papers.ssrn.com/): preprints of finance and economics papers, most of them free. A good place to check whether a "new" strategy idea has already been studied (and debunked).
 - [paperswithbacktest/awesome-systematic-trading](https://github.com/paperswithbacktest/awesome-systematic-trading): a large curated list of libraries, documented strategies, books, videos and courses for systematic trading.
+- Key papers worth reading in full:
+  - Bailey & López de Prado (2014), "The Deflated Sharpe Ratio: Correcting for Selection Bias, Backtest Overfitting and Non-Normality", *Journal of Portfolio Management*.
+  - Gao, Han, Li & Zhou (2018), "Market intraday momentum", *Journal of Financial Economics* 129(2). The first half-hour return of the S&P 500 ETF predicts the last half-hour.
+  - Heston, Korajczyk & Sadka (2010), "Intraday patterns in the cross-section of stock returns", *Journal of Finance* 65(4).
+  - Lou, Polk & Skouras (2019), "A tug of war: overnight versus intraday expected returns", *Journal of Financial Economics* 134(1).
+  - Before trading any of these, check the paper's own holding period against your costs: many intraday effects are smaller than a retail round trip.
 
 ---
 
@@ -210,6 +240,25 @@ A backtest is a hypothesis, not proof. Before risking money:
 - [ ] **Realistic costs.** Include fees, slippage, spread, funding and latency.
 - [ ] **Backtest = live code.** Run the same strategy code in backtest, paper and live, or list every difference explicitly.
 - [ ] **Judge expectancy, not win rate.** A 70% win rate with small wins and large losses still loses money. Report win rate together with average win/loss and expectancy.
+
+## Field notes: lessons from building bots
+
+Hard-won lessons from real bot projects. Each one cost days to learn.
+
+- **Check the cost gate first.** Compare the move you are trying to capture with the round-trip cost (fees + spread + slippage) before anything else. One project targeted 0.033% moves against 0.04–0.10% round-trip fees, which is mathematically impossible, and nobody noticed because the R-multiple accounting was wrong. A simple rule: no signal fires unless the expected move is several times the round-trip cost.
+- **A signal can be real and still uneconomic.** A high-turnover signal can pass every statistical test and still lose after costs. Measure the break-even cost per trade.
+- **Paper fills are not fills.** Many paper modes fill instantly at the signal price, so a "100% fill rate" measures the simulator, not the market. Measure whether the market actually traded through your limit price while the order was live.
+- **Limit orders suffer adverse selection.** On fast markets (especially short binary markets), a discounted limit buy tends to fill exactly when that side is losing. Picking the other side does not fix it.
+- **Keep a written trial count.** Every hypothesis, variant and grid cell you test raises the Sharpe ratio that pure noise is expected to produce. In one documented study, 102 trials pushed the noise bar to an annualized Sharpe of about 3.1. Only **new data** and a **pre-registered hypothesis** lower the bar.
+- **Pre-register kill criteria.** Write the thresholds that would reject the idea before you look at the data, and do not tune them afterwards.
+- **Give every search a control.** Score a feature that cannot predict anything (for example, the minute of the hour) alongside your candidates. If the control looks as "good" as your findings, your findings mean nothing.
+- **Use the bootstrap for skewed payoffs.** When a loss is −1 and a win is +19 (cheap binary options), a t-statistic answers the wrong question. Bootstrap confidence intervals do not assume normality.
+- **Report results without the best trade.** One trade can carry a whole result. Always print the total "and without its best trade".
+- **Cut a finding up before believing it.** Time slices, leave-one-out and price bands: a fluke flips sign when cut, a real effect keeps its sign and just loses power.
+- **Scan the grid anchor.** When you resample to 4h or 8h bars, the result can depend on which hour the grid starts. Re-run every phase; if only midnight UTC works, it is an artifact.
+- **Forward-fill only.** Slow features (such as 5-minute open interest) must only ever be carried forward. Backfilling or interpolating creates a beautiful backtest that cannot be traded, and nothing raises an error.
+- **Reject stale data.** Stamp every signal with its data source, the time the data was valid for, and the price at signal time; refuse to act if the data is too old.
+- **Match by label, never by position.** When an API returns paired IDs (like Up/Down outcome tokens), map them by their outcome label. A positional assumption once inverted every trade of a bot.
 
 ## Red flags in social media trading content
 
