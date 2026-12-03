@@ -6,7 +6,7 @@ A curated, hand-checked starting point for people who want to **build their own 
 
 > **Not financial advice.** Everything here is for learning and building. Most strategies lose money once fees, slippage and overfitting are accounted for. Paper-trade first, then risk only what you can afford to lose.
 
-**How this list was checked (last full check: 2026-12-03):** every GitHub repo below was confirmed to exist, its license and last commit date were read from the repo itself, and each description was compared with the project's own README. "Last commit" is the date of the latest commit on the default branch on that day. Projects change fast: check the repo before you rely on it.
+**How this list was checked (last full check: 2026-12-04):** every GitHub repo below was confirmed to exist, its license and last commit date were read from the repo itself, and each description was compared with the project's own README. "Last commit" is the date of the latest commit on the default branch on that day. Projects change fast: check the repo before you rely on it.
 
 ---
 
@@ -81,7 +81,7 @@ Most resources fall into one of two jobs:
 |---|---|---|---|
 | [freqtrade/freqtrade](https://github.com/freqtrade/freqtrade) | Crypto bot: strategy development, backtesting, hyperparameter optimization, live trading and Telegram control. Includes **FreqAI**, a module for adaptive ML models that retrain periodically. | GPL-3.0 | 2026-12-03 |
 | [hummingbot/hummingbot](https://github.com/hummingbot/hummingbot) | Market making and arbitrage across many centralized and decentralized exchanges | Apache-2.0 | 2026-11-18 |
-| [nautechsystems/nautilus_trader](https://github.com/nautechsystems/nautilus_trader) | Event-driven platform with a Rust core and Python strategies. **The same strategy code runs in backtest and live**, which removes a whole class of backtest-vs-live bugs. | LGPL-3.0 | 2026-12-03 |
+| [nautechsystems/nautilus_trader](https://github.com/nautechsystems/nautilus_trader) | Event-driven platform with a Rust core and Python strategies. **The same strategy code runs in backtest and live**, which removes a whole class of backtest-vs-live bugs. | LGPL-3.0 | 2026-12-04 |
 | [QuantConnect/Lean](https://github.com/QuantConnect/Lean) | QuantConnect's open-source engine (C#); strategies in Python or C#; stocks, options, futures, crypto | Apache-2.0 | 2026-12-02 |
 | [jesse-ai/jesse](https://github.com/jesse-ai/jesse) | Python framework for researching and backtesting crypto strategies, with a simple syntax | MIT | 2026-12-03 |
 | [Lumiwealth/lumibot](https://github.com/Lumiwealth/lumibot) | Write, backtest and deploy strategies, including AI agents; broker integrations include Alpaca, Interactive Brokers, Schwab, Tradier and crypto exchanges via CCXT | GPL-3.0 | 2026-12-02 |
@@ -129,7 +129,7 @@ Most resources fall into one of two jobs:
 | [bashtage/arch](https://github.com/bashtage/arch) | GARCH volatility models, plus **Hansen's SPA test**, which checks whether the best of many strategies is better than luck | Permissive (NCSA-style) | 2026-12-03 |
 | [scikit-learn-contrib/MAPIE](https://github.com/scikit-learn-contrib/MAPIE) | Conformal prediction: wraps any ML model with statistically valid prediction intervals, so position size can shrink when the model is uncertain | BSD-3-Clause | 2026-11-30 |
 | [skfolio/skfolio](https://github.com/skfolio/skfolio) | scikit-learn-compatible portfolio optimization (mean-variance, risk parity, hierarchical clustering) | BSD-3-Clause | 2026-12-02 |
-| [MilesCranmer/PySR](https://github.com/MilesCranmer/PySR) | Symbolic regression: searches for the formula itself that fits your data | Apache-2.0 | 2026-11-23 |
+| [astroautomata/PySR](https://github.com/astroautomata/PySR) | Symbolic regression: searches for the formula itself that fits your data | Apache-2.0 | 2026-11-23 |
 | [X-DataInitiative/tick](https://github.com/X-DataInitiative/tick) | Time-dependent statistical models, notably Hawkes processes (events that trigger more events, e.g. order flow) | BSD-3-Clause | 2026-11-10 |
 
 ## Exchange connectivity and data libraries
@@ -139,7 +139,7 @@ Most resources fall into one of two jobs:
 | [ccxt/ccxt](https://github.com/ccxt/ccxt) | One unified API for 100+ crypto exchanges; many bots use it under the hood | MIT | 2026-12-03 |
 | [ranaroussi/yfinance](https://github.com/ranaroussi/yfinance) | Yahoo Finance data. ⚠️ Unofficial (scrapes Yahoo), so it can break; fine for prototypes, risky in production. | Apache-2.0 | 2026-11-28 |
 | [alpacahq/alpaca-py](https://github.com/alpacahq/alpaca-py) | Official Python SDK for Alpaca: US stock trading (including a paper-trading account) and market data | Apache-2.0 | 2026-12-01 |
-| [hyperliquid-dex/hyperliquid-python-sdk](https://github.com/hyperliquid-dex/hyperliquid-python-sdk) | Official Python SDK for the Hyperliquid exchange | MIT | 2026-11-25 |
+| [hyperliquid-dex/hyperliquid-python-sdk](https://github.com/hyperliquid-dex/hyperliquid-python-sdk) | Official Python SDK for the Hyperliquid exchange | MIT | 2026-12-03 |
 | [rsheftel/pandas_market_calendars](https://github.com/rsheftel/pandas_market_calendars) | Exchange trading calendars (holidays, early closes) so a stock bot never "trades" on a closed market | MIT | 2026-11-25 |
 | [TA-Lib/ta-lib-python](https://github.com/TA-Lib/ta-lib-python) | Python wrapper for TA-Lib: 150+ technical indicators implemented in C | BSD-2-Clause | 2026-11-27 |
 | [lit26/finvizfinance](https://github.com/lit26/finvizfinance) | FinViz data: screener, fundamentals, insider trades, news. ⚠️ Unofficial scraper. | MIT | 2026-11-18 |
@@ -203,7 +203,7 @@ Official documentation and free data endpoints worth knowing before you write a 
 
 | Site | What it offers |
 |---|---|
-| [UpsideOnly](https://upsideonly.com/) | Free paper trading |
+| [UpsideOnly](https://upsideonly.com/) | Free paper trading on real markets with no deposit. Promises to trade successful strategies with company capital and offers weekly leaderboard prizes (Perpetuals.com group); read the payout terms. |
 | [Invo](https://app.invoapp.com/) | Social and copy trading on DEX perpetuals |
 
 > These are listed for discovery, not endorsement. Read the terms and risks before connecting any account or funds.

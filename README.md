@@ -6,7 +6,7 @@
 
 > **Yatırım tavsiyesi değildir.** Buradaki her şey öğrenmek ve geliştirmek içindir. Komisyon, slippage ve overfit hesaba katıldığında stratejilerin çoğu para kaybettirir. Önce paper trading yap, sonra sadece kaybetmeyi göze alabileceğin parayı riske at.
 
-**Bu liste nasıl kontrol edildi (son tam kontrol: 2026-12-03):** Aşağıdaki her GitHub repo'sunun var olduğu doğrulandı; lisansı ve son commit tarihi repo'nun kendisinden okundu, her açıklama projenin kendi README'siyle karşılaştırıldı. "Son commit", o gün varsayılan branch'teki son commit'in tarihidir. Projeler hızlı değişiyor: güvenmeden önce repo'ya bak.
+**Bu liste nasıl kontrol edildi (son tam kontrol: 2026-12-04):** Aşağıdaki her GitHub repo'sunun var olduğu doğrulandı; lisansı ve son commit tarihi repo'nun kendisinden okundu, her açıklama projenin kendi README'siyle karşılaştırıldı. "Son commit", o gün varsayılan branch'teki son commit'in tarihidir. Projeler hızlı değişiyor: güvenmeden önce repo'ya bak.
 
 ---
 
@@ -81,7 +81,7 @@ Kaynakların çoğu iki işten birine hizmet eder:
 |---|---|---|---|
 | [freqtrade/freqtrade](https://github.com/freqtrade/freqtrade) | Kripto bot'u: strateji geliştirme, backtest, hiperparametre optimizasyonu, canlı işlem ve Telegram kontrolü. İçinde **FreqAI** var: periyodik olarak yeniden eğitilen adaptif ML modelleri için bir modül. | GPL-3.0 | 2026-12-03 |
 | [hummingbot/hummingbot](https://github.com/hummingbot/hummingbot) | Birçok merkezi ve merkeziyetsiz borsada market making ve arbitraj | Apache-2.0 | 2026-11-18 |
-| [nautechsystems/nautilus_trader](https://github.com/nautechsystems/nautilus_trader) | Çekirdeği Rust, stratejileri Python olan event-driven platform. **Backtest'te ve canlıda aynı strateji kodu çalışır**; backtest ile canlı arasındaki bir dizi hata sınıfını ortadan kaldırır. | LGPL-3.0 | 2026-12-03 |
+| [nautechsystems/nautilus_trader](https://github.com/nautechsystems/nautilus_trader) | Çekirdeği Rust, stratejileri Python olan event-driven platform. **Backtest'te ve canlıda aynı strateji kodu çalışır**; backtest ile canlı arasındaki bir dizi hata sınıfını ortadan kaldırır. | LGPL-3.0 | 2026-12-04 |
 | [QuantConnect/Lean](https://github.com/QuantConnect/Lean) | QuantConnect'in açık kaynak motoru (C#); stratejiler Python ya da C#; hisse, opsiyon, futures, kripto | Apache-2.0 | 2026-12-02 |
 | [jesse-ai/jesse](https://github.com/jesse-ai/jesse) | Sade sözdizimli, kripto stratejileri araştırmak ve backtest etmek için Python framework'ü | MIT | 2026-12-03 |
 | [Lumiwealth/lumibot](https://github.com/Lumiwealth/lumibot) | Strateji yaz (AI ajanları dahil), backtest et, canlıya al; Alpaca, Interactive Brokers, Schwab, Tradier ve CCXT üzerinden kripto borsaları için entegrasyonlar | GPL-3.0 | 2026-12-02 |
@@ -129,7 +129,7 @@ Kaynakların çoğu iki işten birine hizmet eder:
 | [bashtage/arch](https://github.com/bashtage/arch) | GARCH volatilite modelleri ve **Hansen'in SPA testi**: çok sayıda strateji arasından en iyisinin şanstan iyi olup olmadığını test eder | Serbest (NCSA tarzı) | 2026-12-03 |
 | [scikit-learn-contrib/MAPIE](https://github.com/scikit-learn-contrib/MAPIE) | Conformal prediction: herhangi bir ML modelinin tahminine istatistiksel garantili bir aralık ekler; model belirsizken pozisyonu küçültmeyi sağlar | BSD-3-Clause | 2026-11-30 |
 | [skfolio/skfolio](https://github.com/skfolio/skfolio) | scikit-learn uyumlu portföy optimizasyonu (mean-variance, risk parity, hiyerarşik clustering) | BSD-3-Clause | 2026-12-02 |
-| [MilesCranmer/PySR](https://github.com/MilesCranmer/PySR) | Symbolic regression: verine uyan formülün kendisini arar | Apache-2.0 | 2026-11-23 |
+| [astroautomata/PySR](https://github.com/astroautomata/PySR) | Symbolic regression: verine uyan formülün kendisini arar | Apache-2.0 | 2026-11-23 |
 | [X-DataInitiative/tick](https://github.com/X-DataInitiative/tick) | Zamana bağlı istatistiksel modeller, özellikle Hawkes process (olayların başka olayları tetiklemesi, örneğin order flow) | BSD-3-Clause | 2026-11-10 |
 
 ## Borsa bağlantısı ve veri kütüphaneleri
@@ -139,7 +139,7 @@ Kaynakların çoğu iki işten birine hizmet eder:
 | [ccxt/ccxt](https://github.com/ccxt/ccxt) | 100'den fazla kripto borsası için tek ortak API; birçok bot arka planda bunu kullanır | MIT | 2026-12-03 |
 | [ranaroussi/yfinance](https://github.com/ranaroussi/yfinance) | Yahoo Finance verisi. ⚠️ Resmi değil (Yahoo'yu kazıyor), bozulabilir; prototip için uygun, üretimde riskli. | Apache-2.0 | 2026-11-28 |
 | [alpacahq/alpaca-py](https://github.com/alpacahq/alpaca-py) | Alpaca'nın resmi Python SDK'sı: ABD hisse işlemi (paper trading hesabı dahil) ve piyasa verisi | Apache-2.0 | 2026-12-01 |
-| [hyperliquid-dex/hyperliquid-python-sdk](https://github.com/hyperliquid-dex/hyperliquid-python-sdk) | Hyperliquid borsasının resmi Python SDK'sı | MIT | 2026-11-25 |
+| [hyperliquid-dex/hyperliquid-python-sdk](https://github.com/hyperliquid-dex/hyperliquid-python-sdk) | Hyperliquid borsasının resmi Python SDK'sı | MIT | 2026-12-03 |
 | [rsheftel/pandas_market_calendars](https://github.com/rsheftel/pandas_market_calendars) | Borsa takvimleri (tatiller, erken kapanışlar); hisse bot'u kapalı piyasada "işlem yapmaz" | MIT | 2026-11-25 |
 | [TA-Lib/ta-lib-python](https://github.com/TA-Lib/ta-lib-python) | TA-Lib için Python arayüzü: C ile yazılmış 150'den fazla teknik indikatör | BSD-2-Clause | 2026-11-27 |
 | [lit26/finvizfinance](https://github.com/lit26/finvizfinance) | FinViz verisi: tarama, fundamental, insider işlemleri, haberler. ⚠️ Resmi olmayan kazıyıcı. | MIT | 2026-11-18 |
@@ -203,7 +203,7 @@ Tek satır kod yazmadan önce bilinmesi gereken resmi dokümanlar ve ücretsiz v
 
 | Site | Ne sunar |
 |---|---|
-| [UpsideOnly](https://upsideonly.com/) | Ücretsiz paper trading |
+| [UpsideOnly](https://upsideonly.com/) | Para yatırmadan, gerçek piyasalarda ücretsiz paper trading. Başarılı stratejilere şirket sermayesiyle işlem ve haftalık sıralama ödülü vaat ediyor (Perpetuals.com grubu); ödeme koşullarını oku. |
 | [Invo](https://app.invoapp.com/) | DEX perpetual'larında sosyal ve copy trading |
 
 > Bunlar keşif için listelendi, tavsiye değil. Herhangi bir hesap ya da para bağlamadan önce koşulları ve riskleri oku.
