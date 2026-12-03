@@ -24,6 +24,7 @@
 - [Borsa, broker ve veri API'leri](#borsa-broker-ve-veri-apileri)
 - [Dashboard'lar ve terminaller](#dashboardlar-ve-terminaller)
 - [Piyasa verisi siteleri](#piyasa-verisi-siteleri)
+- [Strateji fikirleri nerede bulunur](#strateji-fikirleri-nerede-bulunur)
 - [Makaleler ve derleme listeler](#makaleler-ve-derleme-listeler)
 - [Doğrulama kontrol listesi](#doğrulama-kontrol-listesi)
 - [Herhangi bir bot'u çalıştırmadan önce güvenlik kontrol listesi](#herhangi-bir-botu-çalıştırmadan-önce-güvenlik-kontrol-listesi)
@@ -53,7 +54,7 @@ Kaynakların çoğu iki işten birine hizmet eder:
 1. **Temelleri öğren.** Aşağıdaki 7 günlük planı kullan.
 2. **Piyasanı seç.** Kripto (7/24, kolay API erişimi), ABD hisseleri (broker gerekir) ya da prediction market'ler.
 3. **Veri topla.** Önce ücretsiz kaynaklarla başla ([Piyasa verisi siteleri](#piyasa-verisi-siteleri)).
-4. **Araştır ve backtest et.** Hızlı bir araç kullan (örneğin vectorbt).
+4. **Bir fikir bul ve backtest et.** Hızlı bir araç kullan (örneğin vectorbt). Bkz. [Strateji fikirleri nerede bulunur](#strateji-fikirleri-nerede-bulunur).
 5. **Doğru şekilde doğrula.** [Doğrulama kontrol listesini](#doğrulama-kontrol-listesi) uygula. Stratejilerin çoğu burada elenir ve bu iyi bir şeydir.
 6. **Paper trading yap.** Testnet ya da paper hesapta, canlıda çalıştıracağın kodun aynısıyla.
 7. **Canlıya küçük başla.** Pozisyon büyüklüğüne ve toplam kayba kesin limitler koy.
@@ -212,9 +213,50 @@ Tek satır kod yazmadan önce bilinmesi gereken resmi dokümanlar ve ücretsiz v
 
 > Bunlar keşif için listelendi, tavsiye değil. Herhangi bir hesap ya da para bağlamadan önce koşulları ve riskleri oku.
 
+## Strateji fikirleri nerede bulunur
+
+"Yeni" stratejilerin çoğunu birileri zaten test etmiştir. Bir strateji kurmadan önce orijinal makaleyi ya da script'i bul, nasıl test edildiğini oku, sonra [doğrulama kontrol listesinden](#doğrulama-kontrol-listesi) kendin geçir.
+
+### Akademik makaleler
+
+| Kaynak | Ne bulursun |
+| --- | --- |
+| [SSRN](https://papers.ssrn.com/) | Finans ve ekonomi makalelerinin ön baskıları, çoğu ücretsiz. Strateji makaleleri çoğu zaman bir dergide yayımlanmadan önce burada çıkar. Bir fikrin daha önce çalışılıp çalışılmadığını (ve çürütülüp çürütülmediğini) kontrol etmek için iyi bir yer. |
+| [arXiv q-fin](https://arxiv.org/archive/q-fin) | Kantitatif finans alanında ücretsiz ön baskılar. q-fin.TR (Trading and Market Microstructure), q-fin.ST (Statistical Finance), q-fin.PM (Portfolio Management) ve q-fin.CP (Computational Finance) ile başla. |
+| [IDEAS / RePEc](https://ideas.repec.org/) | Ekonomi ve finans araştırmalarının ücretsiz dizini: 2.400'den fazla arşivden 5,6 milyonun üzerinde kayıt, çoğu tam metin. |
+| [NBER Working Papers](https://www.nber.org/papers) | 18 aydan eski makaleler açık erişimli. Daha yenileri abonelik olmadan yılda 3 makaleyle sınırlı. |
+| [Google Scholar](https://scholar.google.com/) | Yukarıdakilerin hepsinde arama yapar. **Cited by** bir sonucu yeniden test eden (ya da çürüten) daha yeni makaleleri gösterir, **Since year** yeni çalışmaları süzer, zarf simgesi e-posta uyarısı kurar. |
+| [Semantic Scholar](https://www.semanticscholar.org/) | Kâr amacı gütmeyen Ai2'nin yürüttüğü, 200 milyondan fazla makalede yapay zekâ destekli ücretsiz arama. |
+| [Quantpedia](https://quantpedia.com/) | Akademik makalelerden çıkarılmış strateji fikirleri veritabanı. Yaklaşık 70 strateji ücretsiz; geri kalanı (kaynak makale linkleri, kurallar ve kodla) ücretli. |
+
+### Makaleyi hızlı bulduran arama operatörleri
+
+Google arama operatörleri PDF bulmanın hızlı bir yolu. Bu sorgular 2026-12-02'de çalıştırıldı ve her biri ilgili makaleler döndürdü:
+
+```
+filetype:pdf "momentum strategy" backtest
+site:arxiv.org "trading strategy" cryptocurrency momentum
+site:ssrn.com intitle:"pairs trading"
+filetype:pdf "mean reversion" "trading strategy" site:edu after:2024-01-01
+filetype:pdf ("prediction market" OR polymarket) arbitrage -casino
+```
+
+- `filetype:pdf` yalnızca PDF döndürür; tırnak işareti birebir ifade arar.
+- `site:` sonuçları tek siteyle sınırlar (`site:edu` = üniversite siteleri); `intitle:` kelimelerin başlıkta geçmesini ister.
+- `after:YYYY-MM-DD` eski sonuçları eler; `OR` aramayı genişletir, `-kelime` bir kelimeyi dışarıda bırakır.
+- Bir makalenin getirilerine güvenmeden önce örneklem dönemini, işlem maliyetlerini ve elde tutma süresini oku. Yayımlanan etkiler küçülme eğiliminde: McLean & Pontiff (2016), "Does Academic Research Destroy Stock Return Predictability?", *Journal of Finance* 71(1), 5–32, yayımlanmış 97 getiri öngörücüsünü inceledi ve getirilerinin yayından sonra düştüğünü buldu.
+
+### Topluluk stratejileri: TradingView
+
+[TradingView Indicators and Strategies](https://www.tradingview.com/scripts/), kullanıcıların yayımladığı ve Pine Script ile yazılmış 100.000'den fazla script'ten oluşan bir kütüphane. Türü **Strategy** olarak süz ve sadece grafiği değil kodu da okumak için **Open-source only** seçeneğini aç.
+
+- Yayımlanan bir backtest yazarın en iyi senaryosunu gösterir. Stratejinin ayarlarında komisyon ve slippage girilmiş mi bak, repainting'e (mum kapandıktan sonra değişen sinyaller) dikkat et.
+- Bir script'i hazır bir bot olarak değil, kendi verinde yeniden test edeceğin bir fikir olarak gör.
+
+---
+
 ## Makaleler ve derleme listeler
 
-- [SSRN](https://papers.ssrn.com/): Finans ve ekonomi makalelerinin ön baskıları, çoğu ücretsiz. "Yeni" bir strateji fikrinin daha önce çalışılıp çalışılmadığını (ve çürütülüp çürütülmediğini) kontrol etmek için iyi bir yer.
 - [paperswithbacktest/awesome-systematic-trading](https://github.com/paperswithbacktest/awesome-systematic-trading): Sistematik trading için kütüphane, belgelenmiş strateji, kitap, video ve kurslardan oluşan büyük bir derleme liste.
 - Tamamını okumaya değer temel makaleler:
   - Bailey & López de Prado (2014), "The Deflated Sharpe Ratio: Correcting for Selection Bias, Backtest Overfitting and Non-Normality", *Journal of Portfolio Management* 40(5), 94–107.

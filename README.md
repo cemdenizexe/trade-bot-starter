@@ -24,6 +24,7 @@ A curated, hand-checked starting point for people who want to **build their own 
 - [Exchange, broker and data APIs](#exchange-broker-and-data-apis)
 - [Dashboards and terminals](#dashboards-and-terminals)
 - [Market data websites](#market-data-websites)
+- [Where to find strategy ideas](#where-to-find-strategy-ideas)
 - [Papers and curated lists](#papers-and-curated-lists)
 - [Validation checklist](#validation-checklist)
 - [Safety checklist before running any bot](#safety-checklist-before-running-any-bot)
@@ -53,7 +54,7 @@ Most resources fall into one of two jobs:
 1. **Learn the basics.** Use the 7-day plan below.
 2. **Pick your market.** Crypto (24/7, easy API access), US stocks (broker needed) or prediction markets.
 3. **Get data.** Use free sources first (see [Market data websites](#market-data-websites)).
-4. **Research and backtest** with a fast tool (e.g. vectorbt).
+4. **Find an idea and backtest it** with a fast tool (e.g. vectorbt). See [Where to find strategy ideas](#where-to-find-strategy-ideas).
 5. **Validate properly.** Run the [validation checklist](#validation-checklist). This is where most strategies die, and that is a good thing.
 6. **Paper-trade** on a testnet or paper account, with the same code you will run live.
 7. **Go live small**, with hard limits on position size and total loss.
@@ -212,9 +213,50 @@ Official documentation and free data endpoints worth knowing before you write a 
 
 > These are listed for discovery, not endorsement. Read the terms and risks before connecting any account or funds.
 
+## Where to find strategy ideas
+
+Most "new" strategies have already been tested by someone. Before you build one, find the original paper or script, read how it was tested, then run it through the [validation checklist](#validation-checklist) yourself.
+
+### Academic papers
+
+| Source | What you get |
+| --- | --- |
+| [SSRN](https://papers.ssrn.com/) | Preprints of finance and economics papers, most of them free. Strategy papers often appear here before a journal publishes them. Good for checking whether an idea has already been studied (and debunked). |
+| [arXiv q-fin](https://arxiv.org/archive/q-fin) | Free preprints in quantitative finance. Start with q-fin.TR (Trading and Market Microstructure), q-fin.ST (Statistical Finance), q-fin.PM (Portfolio Management) and q-fin.CP (Computational Finance). |
+| [IDEAS / RePEc](https://ideas.repec.org/) | Free index of economics and finance research: over 5.6 million items from 2,400+ archives, most with full text. |
+| [NBER Working Papers](https://www.nber.org/papers) | Papers older than 18 months are open access. Newer ones are limited to 3 free papers a year without a subscription. |
+| [Google Scholar](https://scholar.google.com/) | Searches across all of the above. **Cited by** shows newer papers that re-tested (or refuted) a result, **Since year** shows recent work, and the envelope icon sets up email alerts. |
+| [Semantic Scholar](https://www.semanticscholar.org/) | Free AI-powered search over 200M+ papers, run by the non-profit Ai2. |
+| [Quantpedia](https://quantpedia.com/) | A database of strategy ideas extracted from academic papers. About 70 strategies are free; the rest (with source-paper links, rules and code) are paid. |
+
+### Search operators that find papers fast
+
+Google search operators are a quick way to find PDFs. These queries were run on 2026-12-02 and each returned relevant papers:
+
+```
+filetype:pdf "momentum strategy" backtest
+site:arxiv.org "trading strategy" cryptocurrency momentum
+site:ssrn.com intitle:"pairs trading"
+filetype:pdf "mean reversion" "trading strategy" site:edu after:2024-01-01
+filetype:pdf ("prediction market" OR polymarket) arbitrage -casino
+```
+
+- `filetype:pdf` returns only PDFs; quotes force an exact phrase.
+- `site:` limits results to one site (`site:edu` = university sites); `intitle:` requires the words in the title.
+- `after:YYYY-MM-DD` drops older results; `OR` widens the search, `-word` excludes a word.
+- Before trusting a paper's returns, read its sample period, trading costs and holding period. Published effects tend to shrink: McLean & Pontiff (2016), "Does Academic Research Destroy Stock Return Predictability?", *Journal of Finance* 71(1), 5–32, studied 97 published return predictors and found their returns fell after publication.
+
+### Community strategies: TradingView
+
+[TradingView Indicators and Strategies](https://www.tradingview.com/scripts/) is a library of 100,000+ scripts published by users and written in Pine Script. Filter by type **Strategy** and switch on **Open-source only** to read the code, not just the chart.
+
+- A published backtest shows the author's best case. Check that commission and slippage are set in the strategy's properties, and watch for repainting (signals that change after the bar has closed).
+- Treat a script as an idea to re-test on your own data, not as a finished bot.
+
+---
+
 ## Papers and curated lists
 
-- [SSRN](https://papers.ssrn.com/): preprints of finance and economics papers, most of them free. A good place to check whether a "new" strategy idea has already been studied (and debunked).
 - [paperswithbacktest/awesome-systematic-trading](https://github.com/paperswithbacktest/awesome-systematic-trading): a large curated list of libraries, documented strategies, books, videos and courses for systematic trading.
 - Key papers worth reading in full:
   - Bailey & López de Prado (2014), "The Deflated Sharpe Ratio: Correcting for Selection Bias, Backtest Overfitting and Non-Normality", *Journal of Portfolio Management* 40(5), 94–107.
