@@ -52,7 +52,7 @@ Kaynakların çoğu iki işten birine hizmet eder:
 ## Önerilen yol
 
 1. **Temelleri öğren.** Aşağıdaki 7 günlük planı kullan.
-2. **Piyasanı seç.** Kripto (7/24, kolay API erişimi), ABD hisseleri (broker gerekir) ya da prediction market'ler.
+2. **Piyasanı seç.** Kripto (7/24, kolay API erişimi) ya da ABD hisseleri (broker gerekir).
 3. **Veri topla.** Önce ücretsiz kaynaklarla başla ([Piyasa verisi siteleri](#piyasa-verisi-siteleri)).
 4. **Bir fikir bul ve backtest et.** Hızlı bir araç kullan (örneğin vectorbt). Bkz. [Strateji fikirleri nerede bulunur](#strateji-fikirleri-nerede-bulunur).
 5. **Doğru şekilde doğrula.** [Doğrulama kontrol listesini](#doğrulama-kontrol-listesi) uygula. Stratejilerin çoğu burada elenir ve bu iyi bir şeydir.
@@ -84,11 +84,10 @@ Kaynakların çoğu iki işten birine hizmet eder:
 | [nautechsystems/nautilus_trader](https://github.com/nautechsystems/nautilus_trader) | Çekirdeği Rust, stratejileri Python olan event-driven platform. **Backtest'te ve canlıda aynı strateji kodu çalışır**; backtest ile canlı arasındaki bir dizi hata sınıfını ortadan kaldırır. | LGPL-3.0 | 2026-12-03 |
 | [QuantConnect/Lean](https://github.com/QuantConnect/Lean) | QuantConnect'in açık kaynak motoru (C#); stratejiler Python ya da C#; hisse, opsiyon, futures, kripto | Apache-2.0 | 2026-12-02 |
 | [jesse-ai/jesse](https://github.com/jesse-ai/jesse) | Sade sözdizimli, kripto stratejileri araştırmak ve backtest etmek için Python framework'ü | MIT | 2026-12-03 |
-| [Lumiwealth/lumibot](https://github.com/Lumiwealth/lumibot) | Strateji yaz (AI ajanları dahil), backtest et, canlıya al; Alpaca, Interactive Brokers, Schwab, Tradier, Kalshi, Polymarket ve CCXT üzerinden kripto borsaları için entegrasyonlar | GPL-3.0 | 2026-12-02 |
+| [Lumiwealth/lumibot](https://github.com/Lumiwealth/lumibot) | Strateji yaz (AI ajanları dahil), backtest et, canlıya al; Alpaca, Interactive Brokers, Schwab, Tradier ve CCXT üzerinden kripto borsaları için entegrasyonlar | GPL-3.0 | 2026-12-02 |
 | [Drakkar-Software/OctoBot](https://github.com/Drakkar-Software/OctoBot) | Web arayüzlü, hazır stratejili kripto bot'u | GPL-3.0 | 2026-11-19 |
 | [alexanderwanyoike/the0](https://github.com/alexanderwanyoike/the0) | Self-hosted trading motoru (Docker/Kubernetes); bot'lar container olarak çalışır; AI coding ajanlarının bot'ları deploy ve debug edebilmesi için MCP server'ı var | Apache-2.0 | 2026-11-30 |
 | [asavinov/intelligent-trading-bot](https://github.com/asavinov/intelligent-trading-bot) | ML tabanlı trading sinyalleri üretip Telegram'a gönderir | MIT | 2026-11-29 |
-| [rodlaf/KalshiMarketMaker](https://github.com/rodlaf/KalshiMarketMaker) | Kalshi prediction market'leri için güvenlik kontrolleri ve operasyon araçları olan market making bot'u | MIT | 2026-04-14 |
 
 ## Backtest
 
@@ -138,9 +137,6 @@ Kaynakların çoğu iki işten birine hizmet eder:
 | Proje | Ne yapar | Lisans | Son commit |
 |---|---|---|---|
 | [ccxt/ccxt](https://github.com/ccxt/ccxt) | 100'den fazla kripto borsası için tek ortak API; birçok bot arka planda bunu kullanır | MIT | 2026-12-03 |
-| [Polymarket/py-sdk](https://github.com/Polymarket/py-sdk) | Polymarket'in resmi, birleşik Python SDK'sı: herkese açık veri, hesap, işlem ve cüzdan akışları. ⚠️ Arşivlenen `py-clob-client`'ın yerini alıyor; eski istemcinin kendi README'sine göre artık çalışmıyor. | MIT | 2026-12-02 |
-| [Polymarket/ts-sdk](https://github.com/Polymarket/ts-sdk) | Resmi TypeScript SDK'sı; arşivlenen `clob-client`'ın yerini alıyor | MIT | 2026-12-02 |
-| [Polymarket/agents](https://github.com/Polymarket/agents) | Polymarket'in AI ajanı geliştirme framework'ü. ⚠️ Son commit 2024-11. | MIT | 2024-11-05 |
 | [ranaroussi/yfinance](https://github.com/ranaroussi/yfinance) | Yahoo Finance verisi. ⚠️ Resmi değil (Yahoo'yu kazıyor), bozulabilir; prototip için uygun, üretimde riskli. | Apache-2.0 | 2026-11-28 |
 | [alpacahq/alpaca-py](https://github.com/alpacahq/alpaca-py) | Alpaca'nın resmi Python SDK'sı: ABD hisse işlemi (paper trading hesabı dahil) ve piyasa verisi | Apache-2.0 | 2026-12-01 |
 | [hyperliquid-dex/hyperliquid-python-sdk](https://github.com/hyperliquid-dex/hyperliquid-python-sdk) | Hyperliquid borsasının resmi Python SDK'sı | MIT | 2026-11-25 |
@@ -154,7 +150,6 @@ Tek satır kod yazmadan önce bilinmesi gereken resmi dokümanlar ve ücretsiz v
 
 | Kaynak | Ne sunar |
 |---|---|
-| [Polymarket API dokümanı](https://docs.polymarket.com/api-reference/introduction) | Üç API: **Gamma** (marketler ve event'ler), **Data** (pozisyonlar, işlemler, aktivite, liderlik tabloları) ve **CLOB** (emir defteri, fiyatlar, emirler). Gamma ve Data herkese açık, kimlik doğrulama istemiyor; CLOB'da emir yönetimi kimlik doğrulama gerektiriyor. WebSocket market kanalı emir defterini canlı akıtıyor. Data API'deki kullanıcı bazlı işlemler ve liderlik tabloları, her copy trading bot'unun ham maddesi. |
 | [Binance public data](https://data.binance.vision/) ([GitHub](https://github.com/binance/binance-public-data)) | Ücretsiz geçmiş arşivler: spot ve futures mumları, aggTrades ve futures `metrics` (open interest). API key gerekmez. Arşiv borsadan çıkarılmış sembolleri de tutar; bu da survivorship bias'tan kaçınmaya yardımcı olur. |
 | [Binance Spot Testnet](https://testnet.binance.vision/) | Sahte bakiyelerle emir akışını prova etmek için ücretsiz sandbox |
 | [Bybit V5 API: all-liquidation akışı](https://bybit-exchange.github.io/docs/v5/websocket/public/all-liquidation) | Likidasyonların herkese açık WebSocket akışı |
@@ -188,7 +183,7 @@ Tek satır kod yazmadan önce bilinmesi gereken resmi dokümanlar ve ücretsiz v
 | [Yahoo Finance News](https://finance.yahoo.com/news/) | Piyasa ve şirket haberleri; genelde sentiment girdisi olarak kullanılır. Backtest'te haberin tam yayın zamanını kullan. |
 | [Finviz](https://finviz.com/) | Hisse tarayıcı (screener), heatmap, insider işlemleri |
 | [London Strategic Edge](https://londonstrategicedge.com/) | Geniş ücretsiz geçmiş piyasa verisi arşivi (hisse, makro, tahvil, opsiyon) |
-| [Artemis](https://www.artemis.ai/home) | Kripto, hisse, stablecoin ve prediction market'ler için araştırma dashboard'ları |
+| [Artemis](https://www.artemis.ai/home) | Kripto, hisse ve stablecoin'ler için araştırma dashboard'ları |
 | [Forex Factory](https://www.forexfactory.com/) | Ekonomik takvim ve forex forumu |
 | [Myfxbook](https://www.myfxbook.com/) | Doğrulanmış forex hesap performansı ve sentiment |
 
@@ -238,7 +233,6 @@ filetype:pdf "momentum strategy" backtest
 site:arxiv.org "trading strategy" cryptocurrency momentum
 site:ssrn.com intitle:"pairs trading"
 filetype:pdf "mean reversion" "trading strategy" site:edu after:2024-01-01
-filetype:pdf ("prediction market" OR polymarket) arbitrage -casino
 ```
 
 - `filetype:pdf` yalnızca PDF döndürür; tırnak işareti birebir ifade arar.
@@ -303,11 +297,11 @@ Gerçek bot projelerinden, zor yoldan öğrenilmiş dersler. Her biri günlere m
 - **Önce maliyet kapısını kontrol et.** Her şeyden önce yakalamaya çalıştığın hareketi gidiş-dönüş maliyetle (komisyon + spread + slippage) karşılaştır. Bir proje %0,04–0,10 gidiş-dönüş komisyona karşı %0,033'lük hareketleri hedefliyordu; bu matematiksel olarak imkânsız. R-multiple hesabı yanlış olduğu için kimse fark etmedi. Basit kural: beklenen hareket gidiş-dönüş maliyetin birkaç katı değilse sinyal tetiklenmez.
 - **Bir sinyal gerçek olup yine de ekonomik olmayabilir.** Yüksek işlem sıklığına sahip bir sinyal tüm istatistiksel testleri geçip maliyetlerden sonra yine kaybedebilir. İşlem başına başabaş maliyetini ölç.
 - **Paper fill gerçek fill değildir.** Çoğu paper modu sinyal fiyatından anında doldurur; "%100 fill oranı" piyasayı değil simülatörü ölçer. Emir açıkken piyasanın senin limit fiyatından gerçekten işlem görüp görmediğini ölç.
-- **Limit emirleri adverse selection'a maruz kalır.** Hızlı piyasalarda (özellikle kısa vadeli binary marketlerde) indirimli bir limit alım emri tam da o taraf kaybederken dolma eğilimindedir. Diğer tarafı seçmek bunu çözmez.
+- **Limit emirleri adverse selection'a maruz kalır.** Hızlı piyasalarda indirimli bir limit alım emri çoğu zaman tam da fiyat senin aleyhine giderken dolar. Paper trading'deki anlık dolum bunu göstermez.
 - **Yazılı bir deneme sayısı tut.** Test ettiğin her hipotez, varyant ve grid hücresi, saf gürültünün üretmesi beklenen Sharpe oranını yükseltir. Belgelenmiş bir çalışmada 102 deneme gürültü çıtasını yıllık yaklaşık 3,1 Sharpe'a çıkardı. Çıtayı sadece **yeni veri** ve **önceden kaydedilmiş (pre-registered) bir hipotez** düşürür.
 - **Eleme kriterlerini önceden kaydet.** Fikri reddedecek eşikleri veriye bakmadan önce yaz ve sonradan ayarlama.
 - **Her aramaya bir kontrol ekle.** Adaylarının yanında hiçbir şeyi tahmin edemeyecek bir feature'ı da (örneğin saatin dakikası) puanla. Kontrol de bulguların kadar "iyi" görünüyorsa bulguların bir şey ifade etmiyor.
-- **Çarpık getirilerde bootstrap kullan.** Kaybın −1, kazancın +19 olduğu durumda (ucuz binary opsiyonlar) t-istatistiği yanlış soruya cevap verir. Bootstrap güven aralıkları normallik varsaymaz.
+- **Çarpık getirilerde bootstrap kullan.** Kaybın −1, kazancın +19 olduğu durumda (ucuz, düşük olasılıklı pozisyonlar) t-istatistiği yanlış soruya cevap verir. Bootstrap güven aralıkları normallik varsaymaz.
 - **Sonuçları en iyi işlem olmadan da raporla.** Tek bir işlem tüm sonucu taşıyabilir. Toplamı her zaman "en iyi işlemi hariç" diye de yazdır.
 - **Bir bulguya inanmadan önce onu parçala.** Zaman dilimleri, birini-dışarıda-bırak (leave-one-out) ve fiyat bantları: tesadüf parçalanınca işaret değiştirir, gerçek etki işaretini korur, sadece gücü azalır.
 - **Grid başlangıcını tara.** 4 ya da 8 saatlik mumlara geçtiğinde sonuç, gridin hangi saatte başladığına bağlı olabilir. Her fazı yeniden çalıştır; sadece gece yarısı UTC'de çalışıyorsa bu bir artefakttır.
@@ -319,7 +313,7 @@ Gerçek bot projelerinden, zor yoldan öğrenilmiş dersler. Her biri günlere m
 
 - **"X yaz, bot'u DM'den atayım."** Değer bir kapının arkasında; çoğu zaman arkasında ücretli bir ürün var.
 - **Yıllığa uzatılmış kısa testler.** 2–3 aylık bir backtest'ten yıllığa uzatılmış "+%250 ortalama". Kısa ve şanslı bir dönemi bileşik getiriyle yıllığa çevirmek rakamı devasa şişirir.
-- **Hayatta kalan hesaplar.** "Polymarket'te $1k → $263k." Kazananlar görünür; aynı yöntemle batan binlerce hesap görünmez.
+- **Hayatta kalan hesaplar.** "$1k → $263k." Kazananlar görünür; aynı yöntemle batan binlerce hesap görünmez.
 - **Sonuç gibi sunulan backtest.** 100.000 varyantın backtest'inde her zaman muhteşem bir kazanan çıkar. Çoklu test düzeltmesi yoksa bu gürültüdür.
 - **"Alpha'yı AI buldu."** AI fikir test etmeyi hızlandırır. Kötü fikri iyi yapmaz; overfit'i de hızlandırır.
 - **Doğrulanamayan hikâyeler.** "Bir öğrenci $1'ı $400k yaptı." Kod yok, işlem kaydı yok, yöntem yok.
@@ -333,8 +327,7 @@ Gerçek quant becerileri öğreten, portfolyoya konabilecek projeler:
 1. **Sahte Bitcoin tuzağı.** Bir AI ajanına, saf gürültüden üretilmiş sentetik Bitcoin fiyatlarında strateji aratın. "Bulduğu" her şey, örtük olarak kaç fikir denediğini gösterir. Sonra gerçek veride bulduklarını deflated Sharpe ratio ile yargılayın. *(Python, vectorbt, Binance public data)*
 2. **Order book zihin okuyucu.** Bitcoin order book verisinde küçük bir transformer'ı microprice'ı yenene kadar eğitin, sonra probe'lar ve sparse autoencoder'larla microprice'ı içeride yeniden icat edip etmediğine bakın. *(PyTorch, Binance public data)*
 3. **Market maker korku göstergesi.** Gerçek bir Hyperliquid market maker'ının risk iştahını herkese açık kotasyonlarından, fill'lerinden ve envanterinden tahmin edin; ders kitabı modelinin (Avellaneda–Stoikov) nerede kırıldığını bulun. *(Hyperliquid API, SciPy, statsmodels)*
-4. **Polymarket bilgili para testi.** AI model lansmanlarından önce Polymarket'e ne kadar "bilgili para" girdiğini ve bir market maker'ın lansman öncesi spread'ini ne kadar açması gerektiğini ölçün. *(Polymarket API'leri, pandas, statsmodels)*
-5. **Gizli AI faktörü.** Random matrix theory ile S&P 500 getirilerinden bir "AI faktörü" çıkarın ve onunla sessizce birlikte hareket eden teknoloji dışı hisseleri bulun. *(NumPy, pandas, günlük fiyat kaynağı)*
+4. **Gizli AI faktörü.** Random matrix theory ile S&P 500 getirilerinden bir "AI faktörü" çıkarın ve onunla sessizce birlikte hareket eden teknoloji dışı hisseleri bulun. *(NumPy, pandas, günlük fiyat kaynağı)*
 
 ---
 

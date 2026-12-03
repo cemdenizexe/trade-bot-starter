@@ -52,7 +52,7 @@ Most resources fall into one of two jobs:
 ## Suggested path
 
 1. **Learn the basics.** Use the 7-day plan below.
-2. **Pick your market.** Crypto (24/7, easy API access), US stocks (broker needed) or prediction markets.
+2. **Pick your market.** Crypto (24/7, easy API access) or US stocks (broker needed).
 3. **Get data.** Use free sources first (see [Market data websites](#market-data-websites)).
 4. **Find an idea and backtest it** with a fast tool (e.g. vectorbt). See [Where to find strategy ideas](#where-to-find-strategy-ideas).
 5. **Validate properly.** Run the [validation checklist](#validation-checklist). This is where most strategies die, and that is a good thing.
@@ -84,11 +84,10 @@ Most resources fall into one of two jobs:
 | [nautechsystems/nautilus_trader](https://github.com/nautechsystems/nautilus_trader) | Event-driven platform with a Rust core and Python strategies. **The same strategy code runs in backtest and live**, which removes a whole class of backtest-vs-live bugs. | LGPL-3.0 | 2026-12-03 |
 | [QuantConnect/Lean](https://github.com/QuantConnect/Lean) | QuantConnect's open-source engine (C#); strategies in Python or C#; stocks, options, futures, crypto | Apache-2.0 | 2026-12-02 |
 | [jesse-ai/jesse](https://github.com/jesse-ai/jesse) | Python framework for researching and backtesting crypto strategies, with a simple syntax | MIT | 2026-12-03 |
-| [Lumiwealth/lumibot](https://github.com/Lumiwealth/lumibot) | Write, backtest and deploy strategies, including AI agents; broker integrations include Alpaca, Interactive Brokers, Schwab, Tradier, Kalshi, Polymarket and crypto exchanges via CCXT | GPL-3.0 | 2026-12-02 |
+| [Lumiwealth/lumibot](https://github.com/Lumiwealth/lumibot) | Write, backtest and deploy strategies, including AI agents; broker integrations include Alpaca, Interactive Brokers, Schwab, Tradier and crypto exchanges via CCXT | GPL-3.0 | 2026-12-02 |
 | [Drakkar-Software/OctoBot](https://github.com/Drakkar-Software/OctoBot) | Crypto bot with a web UI and ready-made strategies | GPL-3.0 | 2026-11-19 |
 | [alexanderwanyoike/the0](https://github.com/alexanderwanyoike/the0) | Self-hosted trading engine (Docker/Kubernetes); bots run as containers; ships an MCP server so AI coding agents can deploy and debug bots | Apache-2.0 | 2026-11-30 |
 | [asavinov/intelligent-trading-bot](https://github.com/asavinov/intelligent-trading-bot) | Generates ML-based trading signals and sends them to Telegram | MIT | 2026-11-29 |
-| [rodlaf/KalshiMarketMaker](https://github.com/rodlaf/KalshiMarketMaker) | Market-making bot for Kalshi prediction markets with explicit safety controls and operational tooling | MIT | 2026-04-14 |
 
 ## Backtesting
 
@@ -138,9 +137,6 @@ Most resources fall into one of two jobs:
 | Project | What it does | License | Last commit |
 |---|---|---|---|
 | [ccxt/ccxt](https://github.com/ccxt/ccxt) | One unified API for 100+ crypto exchanges; many bots use it under the hood | MIT | 2026-12-03 |
-| [Polymarket/py-sdk](https://github.com/Polymarket/py-sdk) | Polymarket's official, unified Python SDK: public data, account, trading and wallet workflows. ⚠️ It replaces `py-clob-client`, which is archived and, per its own README, no longer functional. | MIT | 2026-12-02 |
-| [Polymarket/ts-sdk](https://github.com/Polymarket/ts-sdk) | The official TypeScript SDK; replaces the archived `clob-client` | MIT | 2026-12-02 |
-| [Polymarket/agents](https://github.com/Polymarket/agents) | Polymarket's framework for building AI agents. ⚠️ Last commit 2024-11. | MIT | 2024-11-05 |
 | [ranaroussi/yfinance](https://github.com/ranaroussi/yfinance) | Yahoo Finance data. ⚠️ Unofficial (scrapes Yahoo), so it can break; fine for prototypes, risky in production. | Apache-2.0 | 2026-11-28 |
 | [alpacahq/alpaca-py](https://github.com/alpacahq/alpaca-py) | Official Python SDK for Alpaca: US stock trading (including a paper-trading account) and market data | Apache-2.0 | 2026-12-01 |
 | [hyperliquid-dex/hyperliquid-python-sdk](https://github.com/hyperliquid-dex/hyperliquid-python-sdk) | Official Python SDK for the Hyperliquid exchange | MIT | 2026-11-25 |
@@ -154,7 +150,6 @@ Official documentation and free data endpoints worth knowing before you write a 
 
 | Resource | What it offers |
 |---|---|
-| [Polymarket API docs](https://docs.polymarket.com/api-reference/introduction) | Three APIs: **Gamma** (markets and events), **Data** (positions, trades, activity, leaderboards) and **CLOB** (order book, prices, orders). Gamma and Data are public with no authentication; CLOB order management needs authentication. A WebSocket market channel streams the order book. The Data API's per-user trades and leaderboards are the raw material of any copy-trading bot. |
 | [Binance public data](https://data.binance.vision/) ([GitHub](https://github.com/binance/binance-public-data)) | Free historical archives: spot and futures klines, aggTrades, and futures `metrics` (open interest). No API key needed. The archive keeps delisted symbols, which helps avoid survivorship bias. |
 | [Binance Spot Testnet](https://testnet.binance.vision/) | Free sandbox for rehearsing order flow with fake balances |
 | [Bybit V5 API: all-liquidation stream](https://bybit-exchange.github.io/docs/v5/websocket/public/all-liquidation) | Public WebSocket feed of liquidations |
@@ -188,7 +183,7 @@ Official documentation and free data endpoints worth knowing before you write a 
 | [Yahoo Finance News](https://finance.yahoo.com/news/) | Market and company news, often used as a sentiment input. Use exact publish timestamps in backtests. |
 | [Finviz](https://finviz.com/) | Stock screener, heatmaps, insider trades |
 | [London Strategic Edge](https://londonstrategicedge.com/) | Large free archive of historical market data (stocks, macro, bonds, options) |
-| [Artemis](https://www.artemis.ai/home) | Research dashboards for crypto, stocks, stablecoins and prediction markets |
+| [Artemis](https://www.artemis.ai/home) | Research dashboards for crypto, stocks and stablecoins |
 | [Forex Factory](https://www.forexfactory.com/) | Economic calendar and forex forum |
 | [Myfxbook](https://www.myfxbook.com/) | Verified forex account performance and sentiment |
 
@@ -238,7 +233,6 @@ filetype:pdf "momentum strategy" backtest
 site:arxiv.org "trading strategy" cryptocurrency momentum
 site:ssrn.com intitle:"pairs trading"
 filetype:pdf "mean reversion" "trading strategy" site:edu after:2024-01-01
-filetype:pdf ("prediction market" OR polymarket) arbitrage -casino
 ```
 
 - `filetype:pdf` returns only PDFs; quotes force an exact phrase.
@@ -303,11 +297,11 @@ Hard-won lessons from real bot projects. Each one cost days to learn.
 - **Check the cost gate first.** Compare the move you are trying to capture with the round-trip cost (fees + spread + slippage) before anything else. One project targeted 0.033% moves against 0.04–0.10% round-trip fees, which is mathematically impossible, and nobody noticed because the R-multiple accounting was wrong. A simple rule: no signal fires unless the expected move is several times the round-trip cost.
 - **A signal can be real and still uneconomic.** A high-turnover signal can pass every statistical test and still lose after costs. Measure the break-even cost per trade.
 - **Paper fills are not fills.** Many paper modes fill instantly at the signal price, so a "100% fill rate" measures the simulator, not the market. Measure whether the market actually traded through your limit price while the order was live.
-- **Limit orders suffer adverse selection.** On fast markets (especially short binary markets), a discounted limit buy tends to fill exactly when that side is losing. Picking the other side does not fix it.
+- **Limit orders suffer adverse selection.** On fast markets, a discounted limit buy often fills exactly when the price is moving against you. A paper account's instant fills hide this.
 - **Keep a written trial count.** Every hypothesis, variant and grid cell you test raises the Sharpe ratio that pure noise is expected to produce. In one documented study, 102 trials pushed the noise bar to an annualized Sharpe of about 3.1. Only **new data** and a **pre-registered hypothesis** lower the bar.
 - **Pre-register kill criteria.** Write the thresholds that would reject the idea before you look at the data, and do not tune them afterwards.
 - **Give every search a control.** Score a feature that cannot predict anything (for example, the minute of the hour) alongside your candidates. If the control looks as "good" as your findings, your findings mean nothing.
-- **Use the bootstrap for skewed payoffs.** When a loss is −1 and a win is +19 (cheap binary options), a t-statistic answers the wrong question. Bootstrap confidence intervals do not assume normality.
+- **Use the bootstrap for skewed payoffs.** When a loss is −1 and a win is +19 (cheap long-shot positions), a t-statistic answers the wrong question. Bootstrap confidence intervals do not assume normality.
 - **Report results without the best trade.** One trade can carry a whole result. Always print the total "and without its best trade".
 - **Cut a finding up before believing it.** Time slices, leave-one-out and price bands: a fluke flips sign when cut, a real effect keeps its sign and just loses power.
 - **Scan the grid anchor.** When you resample to 4h or 8h bars, the result can depend on which hour the grid starts. Re-run every phase; if only midnight UTC works, it is an artifact.
@@ -319,7 +313,7 @@ Hard-won lessons from real bot projects. Each one cost days to learn.
 
 - **"Comment X and I'll DM you the bot."** The value is behind a gate, and often there is a paid product behind it.
 - **Annualized short tests.** "+250% average" from a 2–3 month backtest extrapolated to a year. Compounding a short lucky window inflates the number enormously.
-- **Survivor accounts.** "$1k → $263k on Polymarket." Public winners are visible; the thousands of accounts that blew up with the same method are not.
+- **Survivor accounts.** "$1k → $263k." Public winners are visible; the thousands of accounts that blew up with the same method are not.
 - **Backtest presented as results.** A backtest of 100,000 variants will always contain a spectacular winner. Without multiple-testing correction, that is noise.
 - **"The AI found the alpha."** AI makes testing ideas faster. It does not make bad ideas good, and it makes overfitting faster too.
 - **Unverifiable stories.** "A student turned $1 into $400k." No code, no trades, no method.
@@ -333,8 +327,7 @@ Portfolio-grade projects that teach real quant skills:
 1. **The fake Bitcoin trap.** Let an AI agent hunt for strategies on synthetic Bitcoin prices made of pure noise. Whatever it "finds" shows how many ideas it implicitly tried. Then judge its real-data findings with the deflated Sharpe ratio. *(Python, vectorbt, Binance public data)*
 2. **Order book mind reader.** Train a small transformer on Bitcoin order book data until it beats the microprice, then use probes and sparse autoencoders to check whether it reinvented the microprice internally. *(PyTorch, Binance public data)*
 3. **Market maker fear gauge.** Estimate a real Hyperliquid market maker's risk aversion from its public quotes, fills and inventory, and find where the textbook (Avellaneda–Stoikov) model breaks. *(Hyperliquid API, SciPy, statsmodels)*
-4. **Polymarket informed-flow test.** Measure how much informed money enters Polymarket before AI model releases, and how much a market maker should widen its quotes ahead of one. *(Polymarket APIs, pandas, statsmodels)*
-5. **The hidden AI factor.** Use random matrix theory to extract an "AI factor" from S&P 500 returns and find non-tech stocks that quietly move with it. *(NumPy, pandas, a daily price source)*
+4. **The hidden AI factor.** Use random matrix theory to extract an "AI factor" from S&P 500 returns and find non-tech stocks that quietly move with it. *(NumPy, pandas, a daily price source)*
 
 ---
 
