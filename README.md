@@ -101,33 +101,23 @@ Kaynakların çoğu iki işten birine hizmet eder:
 
 ## Önerilen yol
 
-```mermaid
-flowchart TB
-  subgraph R1[" "]
-    direction LR
-    A[Öğren] --> B[Piyasa seç] --> C[Veri topla] --> D[Fikir bul, backtest et]
-  end
-  subgraph R2[" "]
-    direction LR
-    E{Doğrulamadan<br/>geçti mi?} -- Evet --> F[Paper trading] --> G[Küçük başla]
-    E -- Hayır --> H[Fikre geri dön]
-  end
-  R1 --> R2
-  classDef step fill:#0E0F18,stroke:#FF7200,color:#F4F1EA
-  classDef gate fill:#FF7200,stroke:#FF7200,color:#0E0F18
-  class A,B,C,D,F,G,H step
-  class E gate
-  style R1 fill:none,stroke:none
-  style R2 fill:none,stroke:none
-```
+Fikirden canlı bot'a giden yol yedi adım. **05 bir kapı:** geçemeyen fikir 04'e döner ve yenisi denenir. Atlanan adım genelde en pahalısı olur.
 
-1. **Temelleri öğren.** Aşağıdaki 7 günlük planı kullan.
-2. **Piyasanı seç.** Kripto (7/24, kolay API erişimi) ya da ABD hisseleri (broker gerekir).
-3. **Veri topla.** Önce ücretsiz kaynaklarla başla ([Piyasa verisi siteleri](#piyasa-verisi-siteleri)).
-4. **Bir fikir bul ve backtest et.** Hızlı bir araç kullan (örneğin vectorbt). Bkz. [Strateji fikirleri nerede bulunur](#strateji-fikirleri-nerede-bulunur).
-5. **Doğru şekilde doğrula.** [Doğrulama kontrol listesini](#doğrulama-kontrol-listesi) uygula. Stratejilerin çoğu burada elenir ve bu iyi bir şeydir.
-6. **Paper trading yap.** Testnet ya da paper hesapta, canlıda çalıştıracağın kodun aynısıyla.
-7. **Canlıya küçük başla.** Pozisyon büyüklüğüne ve toplam kayba kesin limitler koy.
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/path-tr-dark.svg"><img alt="Önerilen yol: 01 Öğren, 02 Piyasa seç, 03 Veri topla, 04 Fikir bul ve backtest et, 05 Doğrula (geçmezse 04'e dön), 06 Paper trading, 07 Küçük başla" src="assets/path-tr-light.svg" width="100%"></picture>
+
+**01 · Öğren.** Kavramlar oturmadan kod yazmak, hatayı nerede yaptığını göremeden yazmak demek. [7 günlük plan](#öğrenme-7-günlük-başlangıç-planı) bunun için var.
+
+**02 · Piyasa seç.** Kripto 7/24 açık ve API'ye erişmek kolay. ABD hisseleri için bir broker hesabı gerekir. Tek bir piyasayla başla.
+
+**03 · Veri topla.** Önce ücretsiz kaynaklar: [Piyasa verisi siteleri](#piyasa-verisi-siteleri). Backtest ancak verisi kadar güvenilir olur.
+
+**04 · Fikir bul, backtest et.** [Strateji fikirleri nerede bulunur](#strateji-fikirleri-nerede-bulunur) bölümünden bir fikir al, hızlı bir araçla dene (örneğin vectorbt). Buradaki amaç fikri ucuza elemek, kanıtlamak değil.
+
+**05 · Doğrula.** [Doğrulama kontrol listesini](#doğrulama-kontrol-listesi) uygula. Geçmezse 04'e dön. Stratejilerin çoğu burada elenir ve bu iyi bir şeydir: elenen fikir sana para kaybettirmemiş olur.
+
+**06 · Paper trading yap.** Testnet ya da paper hesapta, canlıda çalıştıracağın kodun aynısıyla. Sonuçları backtest'le karşılaştır.
+
+**07 · Canlıya küçük başla.** Pozisyon büyüklüğüne ve toplam kayba kesin limit koy. Önce [güvenlik kontrol listesine](#herhangi-bir-botu-çalıştırmadan-önce-güvenlik-kontrol-listesi) bak.
 
 ---
 

@@ -1,4 +1,4 @@
-"""Build the README's brand SVGs (banner + five part strips, dark and light, Turkish and English).
+"""Build the README's brand SVGs (banner, five part strips and the suggested-path diagram; dark and light; Turkish and English).
 
 Text is converted to vector outlines, because GitHub shows README images through <img>, which cannot load web fonts.
 Fonts (SIL Open Font License, not committed here): TikTok Sans from github.com/google/fonts/tree/main/ofl/tiktoksans.
@@ -24,6 +24,18 @@ OUT = Path(__file__).resolve().parent.parent / "assets"
 BANNER = {
     "tr": ("trade-bot-starter", "Trading bot yapacaklar için başlangıç noktası", "cemdeniz.exe · açık kaynak · CC0"),
     "en": ("trade-bot-starter", "A starting point for building your own trading bot", "cemdeniz.exe · open source · CC0"),
+}
+PATH_STEPS = {
+    "tr": [("Öğren", "7 günlük plan"), ("Piyasa seç", "Kripto ya da ABD hissesi"), ("Veri topla", "Önce ücretsiz kaynaklar"),
+           ("Fikir + backtest", "Hızlı araçla, ucuza dene"), ("Doğrula", "Kontrol listesinden geçir"),
+           ("Paper trading", "Canlıdaki kodun aynısı"), ("Küçük başla", "Kesin kayıp limitleriyle")],
+    "en": [("Learn", "The 7-day plan"), ("Pick a market", "Crypto or US stocks"), ("Get data", "Free sources first"),
+           ("Idea + backtest", "Test it fast and cheap"), ("Validate", "Run the checklist"),
+           ("Paper trade", "Same code as live"), ("Go live small", "With hard loss limits")],
+}
+PATH_WORDS = {
+    "tr": {"pass": "geçti", "fail": "geçmedi", "note": ("Çoğu fikir 05'te elenir.", "Bu iyi bir şey."), "title": "Önerilen yol"},
+    "en": {"pass": "passes", "fail": "fails", "note": ("Most ideas die at 05.", "That is a good thing."), "title": "Suggested path"},
 }
 PARTS = {
     "tr": ["BAŞLA", "ARAÇLAR", "VERİ VE FİKİRLER", "DOĞRULA VE KORUN", "EKLER"],
@@ -151,6 +163,77 @@ def part(face_b: Face, n: int, label: str, mode: str) -> str:
     ])
 
 
+def arrow(x1: float, y1: float, x2: float, y2: float, color: str, dashed: bool = False, width: float = 3) -> str:
+    """Straight arrow with a filled triangular head at (x2, y2)."""
+    import math
+    a = math.atan2(y2 - y1, x2 - x1)
+    hl, hw = 13, 7
+    bx, by = x2 - hl * math.cos(a), y2 - hl * math.sin(a)
+    px, py = -math.sin(a) * hw, math.cos(a) * hw
+    dash = ' stroke-dasharray="7 6"' if dashed else ""
+    return (f'<path d="M{x1:.1f} {y1:.1f}L{bx:.1f} {by:.1f}" stroke="{color}" stroke-width="{width}"{dash} />'
+            f'<path d="M{x2:.1f} {y2:.1f}L{bx + px:.1f} {by + py:.1f}L{bx - px:.1f} {by - py:.1f}Z" fill="{color}" />')
+
+
+def path_diagram(face_b: Face, face_s: Face, lang: str, mode: str) -> str:
+    """Seven-step snake: 01-04 left to right, down to the 05 gate, then 06-07 right to left. 05 can send you back to 04."""
+    W, H = 1280, 440
+    dark = mode == "dark"
+    bg = INK if dark else PAPER
+    card, card_line = ("#191B27", "#FFFFFF") if dark else ("#FFFFFF", INK)
+    fg = "#FFFFFF" if dark else INK
+    muted = "#A9ABB8" if dark else "#5A5C68"
+    loop = "#C9CBD6" if dark else "#3A3C48"
+    words = PATH_WORDS[lang]
+    cw, ch, gap, x0 = 254, 124, 56, 48
+    r1, r2 = 44, 272
+    col = lambda i: x0 + i * (cw + gap)
+    slots = [(col(0), r1), (col(1), r1), (col(2), r1), (col(3), r1), (col(3), r2), (col(2), r2), (col(1), r2)]
+    out = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-labelledby="t d">',
+        f'<title id="t">{words["title"]}</title>',
+        '<desc id="d">' + "; ".join(f"{i:02d} {s[0]}: {s[1]}" for i, s in enumerate(PATH_STEPS[lang], 1)) + "</desc>",
+        f'<rect width="{W}" height="{H}" fill="{bg}" />',
+        grid(W, H, "#FFFFFF" if dark else INK, 0.04 if dark else 0.06),
+    ]
+    for i, ((x, y), (title, sub)) in enumerate(zip(slots, PATH_STEPS[lang]), 1):
+        gate = i == 5
+        fill = OR if gate else card
+        t_col, s_col = (INK, INK) if gate else (fg, muted)
+        out.append(f'<rect x="{x}" y="{y}" width="{cw}" height="{ch}" rx="6" fill="{fill}"'
+                   + ("" if gate else f' stroke="{card_line}" stroke-opacity="{0.12 if dark else 0.14}" stroke-width="1.5"') + " />")
+        num = f"{i:02d}"
+        nw = face_b.width(num, 20)
+        out.append(f'<rect x="{x + 20}" y="{y + 20}" width="{nw + 20}" height="30" fill="{INK if gate else OR}" />')
+        out.append(f'<path d="{face_b.path(num, 20, x + 30, y + 42)}" fill="{OR if gate else INK}" />')
+        ts = fit(face_b, title, 28, cw - 40)
+        out.append(f'<path d="{face_b.path(title, ts, x + 20, y + 86)}" fill="{t_col}" />')
+        ss = fit(face_s, sub, 18, cw - 40)
+        out.append(f'<path d="{face_s.path(sub, ss, x + 20, y + 110)}" fill="{s_col}"' + (' fill-opacity="0.78"' if gate else "") + " />")
+    ym1, ym2 = r1 + ch / 2, r2 + ch / 2
+    for i in range(3):
+        out.append(arrow(col(i) + cw + 8, ym1, col(i + 1) - 8, ym1, OR))
+    for i in (3, 2):
+        out.append(arrow(col(i) - 8, ym2, col(i - 1) + cw + 8, ym2, OR))
+    lw = face_s.width(words["pass"], 16)
+    mid = col(2) + cw + gap / 2
+    out.append(f'<path d="{face_s.path(words["pass"], 16, mid - lw / 2, ym2 - 14)}" fill="{muted}" />')
+    cx = col(3) + cw / 2
+    out.append(arrow(cx - 40, r1 + ch + 10, cx - 40, r2 - 10, OR))
+    out.append(arrow(cx + 40, r2 - 10, cx + 40, r1 + ch + 10, loop, dashed=True, width=2.5))
+    fw = face_s.width(words["fail"], 16)
+    out.append(f'<path d="{face_s.path(words["fail"], 16, cx + 52, (r1 + ch + r2) / 2 + 6)}" fill="{muted}" />')
+    nx, ny = col(0), r2
+    out.append(f'<rect x="{nx + 1}" y="{ny + 1}" width="{cw - 2}" height="{ch - 2}" rx="6" fill="none" stroke="{muted}" stroke-opacity="0.55" stroke-width="1.5" stroke-dasharray="5 5" />')
+    for k, line in enumerate(words["note"]):
+        f = face_b if k == 0 else face_s
+        s = fit(f, line, 19, cw - 40)
+        out.append(f'<path d="{f.path(line, s, nx + 20, ny + 56 + k * 30)}" fill="{fg if k == 0 else muted}" />')
+    out.append(f'<rect y="{H - 6}" width="{W}" height="6" fill="{OR}" />')
+    out.append("</svg>")
+    return "\n".join(out)
+
+
 def main() -> None:
     font = sys.argv[1]
     bold, semi = Face(font, 800), Face(font, 600)
@@ -158,6 +241,7 @@ def main() -> None:
     for lang in ("tr", "en"):
         for mode in ("dark", "light"):
             (OUT / f"banner-{lang}-{mode}.svg").write_text(banner(bold, semi, lang, mode), encoding="utf-8")
+            (OUT / f"path-{lang}-{mode}.svg").write_text(path_diagram(bold, semi, lang, mode), encoding="utf-8")
             for i, label in enumerate(PARTS[lang], 1):
                 (OUT / f"part{i}-{lang}-{mode}.svg").write_text(part(bold, i, label, mode), encoding="utf-8")
     print("wrote", len(list(OUT.glob("*.svg"))), "svg files to", OUT)

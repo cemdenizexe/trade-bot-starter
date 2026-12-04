@@ -101,33 +101,23 @@ Most resources fall into one of two jobs:
 
 ## Suggested path
 
-```mermaid
-flowchart TB
-  subgraph R1[" "]
-    direction LR
-    A[Learn] --> B[Pick a market] --> C[Get data] --> D[Find an idea, backtest it]
-  end
-  subgraph R2[" "]
-    direction LR
-    E{Passes<br/>validation?} -- Yes --> F[Paper trade] --> G[Go live small]
-    E -- No --> H[Back to ideas]
-  end
-  R1 --> R2
-  classDef step fill:#0E0F18,stroke:#FF7200,color:#F4F1EA
-  classDef gate fill:#FF7200,stroke:#FF7200,color:#0E0F18
-  class A,B,C,D,F,G,H step
-  class E gate
-  style R1 fill:none,stroke:none
-  style R2 fill:none,stroke:none
-```
+Getting from an idea to a live bot takes seven steps. **05 is a gate:** an idea that fails it goes back to 04 and you try another. The step you skip is usually the expensive one.
 
-1. **Learn the basics.** Use the 7-day plan below.
-2. **Pick your market.** Crypto (24/7, easy API access) or US stocks (broker needed).
-3. **Get data.** Use free sources first (see [Market data websites](#market-data-websites)).
-4. **Find an idea and backtest it** with a fast tool (e.g. vectorbt). See [Where to find strategy ideas](#where-to-find-strategy-ideas).
-5. **Validate properly.** Run the [validation checklist](#validation-checklist). This is where most strategies die, and that is a good thing.
-6. **Paper-trade** on a testnet or paper account, with the same code you will run live.
-7. **Go live small**, with hard limits on position size and total loss.
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/path-en-dark.svg"><img alt="Suggested path: 01 Learn, 02 Pick a market, 03 Get data, 04 Find an idea and backtest it, 05 Validate (back to 04 if it fails), 06 Paper trade, 07 Go live small" src="assets/path-en-light.svg" width="100%"></picture>
+
+**01 · Learn.** Writing code before the concepts settle means writing code without seeing where it goes wrong. The [7-day plan](#learning-7-day-starter-plan) is for this.
+
+**02 · Pick a market.** Crypto trades 24/7 and its APIs are easy to reach. US stocks need a broker account. Start with one market.
+
+**03 · Get data.** Free sources first: [Market data websites](#market-data-websites). A backtest is only as trustworthy as its data.
+
+**04 · Find an idea, backtest it.** Take one from [Where to find strategy ideas](#where-to-find-strategy-ideas) and test it with a fast tool (e.g. vectorbt). The goal here is to kill the idea cheaply, not to prove it.
+
+**05 · Validate.** Run the [validation checklist](#validation-checklist). If it fails, go back to 04. This is where most strategies die, and that is a good thing: an idea that dies here never cost you money.
+
+**06 · Paper-trade** on a testnet or paper account, with the same code you will run live. Compare the results with the backtest.
+
+**07 · Go live small**, with hard limits on position size and total loss. Read the [safety checklist](#safety-checklist-before-running-any-bot) first.
 
 ---
 
