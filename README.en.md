@@ -6,7 +6,7 @@
   <a href="README.md"><img alt="Türkçe (main page)" src="https://img.shields.io/badge/T%C3%BCrk%C3%A7e-0E0F18?style=for-the-badge"></a>
   <a href="README.en.md"><img alt="English (this page)" src="https://img.shields.io/badge/English-FF7200?style=for-the-badge"></a>
   <br>
-  <img alt="45 GitHub repos" src="https://img.shields.io/badge/GitHub%20repos-45-FF7200?style=flat-square&labelColor=0E0F18">
+  <img alt="46 GitHub repos" src="https://img.shields.io/badge/GitHub%20repos-46-FF7200?style=flat-square&labelColor=0E0F18">
   <img alt="Last full check: 2026-12-04" src="https://img.shields.io/badge/last%20full%20check-2026--12--04-FF7200?style=flat-square&labelColor=0E0F18">
   <img alt="License: CC0" src="https://img.shields.io/badge/license-CC0-FF7200?style=flat-square&labelColor=0E0F18">
 </p>
@@ -390,16 +390,54 @@ A backtest is a hypothesis, not proof. Before risking money:
 
 ## Safety checklist before running any bot
 
-Trading bots touch money and API keys, which makes them a favourite disguise for malware. Before you run anything from this list (or anywhere else):
+Trading bots touch money and API keys. That makes them a favourite disguise for attackers, and the place where a small slip costs the most. The list is in five groups, and each item says why it matters. Go through it before you run anything from this list or anywhere else.
 
-- [ ] **Read before you run.** Check install scripts (`curl … | sh`, npm `postinstall` hooks, `setup.py`), open issues and recent commits. Stars can be bought; a repo's popularity is not a security review.
-- [ ] **Never give a bot your seed phrase or main wallet's private key.** Use a separate wallet that holds only what you can afford to lose.
-- [ ] **Lock down exchange API keys.** Trading permission only, withdrawals disabled, restricted to your IP where the exchange allows it, one key per bot. Revoke a key the moment you suspect it leaked.
-- [ ] **Keep secrets out of git.** Put keys in a `.env` file listed in `.gitignore`, commit only a `.env.example` with names, and turn on GitHub's secret scanning and push protection for your repos.
-- [ ] **Isolate untrusted code.** Run it in a container or VM, and on a testnet or paper account first.
-- [ ] **Watch for look-alikes.** Typosquatted package names and copied forks are common. Install from the official repo and the exact package name in its README.
-- [ ] **"Paste this into your browser console" is a red flag.** It can hand over your logged-in session, even when the tool asking for it is genuine.
-- [ ] **Set hard limits in code.** Maximum position size, a daily loss limit that stops the bot, and alerts when either triggers.
+### 1. Before you run the code
+
+- [ ] **Read before you run.** Check install scripts (`curl … | sh`, npm `postinstall` hooks, `setup.py`), open issues and recent commits.
+- [ ] **Stars, download counts and YouTube walkthroughs are not a security review.** All of them can be faked. Kaspersky's [GitVenom report](https://securelist.com/gitvenom/115528/) found hundreds of fake repos, one of them posing as a Telegram bot that manages Bitcoin wallets. SlowMist [reported](https://cointelegraph.com/news/solana-trading-bot-github-malware-scam) a repo imitating a Solana trading bot that stole wallet credentials. Check Point [found](https://www.helpnetsecurity.com/2026/06/19/fake-github-stars-crypto-stealing-malware/) trading tools made to look trustworthy with fake stars, inflated download counts and YouTube videos.
+- [ ] **Watch for impostors.** Typosquatted package names and copycat forks are common. The `cryptoaitools` package on PyPI looked like a working trading bot and drained wallets ([Checkmarx](https://checkmarx.com/blog/cryptocurrency-enthusiasts-targeted-in-multi-vector-supply-chain-attack/)). Install from the official repo, with the exact package name its README gives.
+- [ ] **Pin your dependencies.** Put version numbers in `requirements.txt` and use hash checking where you can ([pip: secure installs](https://pip.pypa.io/en/stable/topics/secure-installs/)), so a new, malicious release of a package does not get installed silently.
+- [ ] **Isolate untrusted code.** Run it in a container or VM, on a testnet or paper account first.
+- [ ] **"Paste this into your browser console" is a red flag.** Even when the tool asking is real, it can hand your logged-in session to someone else.
+
+### 2. Keys and wallets
+
+- [ ] **Never give a bot your seed phrase or your main wallet's private key.** Use a separate wallet that holds only money you can afford to lose.
+- [ ] **Lock down exchange API keys.** Trade permission only, withdrawals off, IP restriction on, one key per bot, and 2FA on the exchange account. Some exchanges already enforce this: Binance gives unrestricted-IP HMAC keys no permission beyond reading ([Binance](https://www.binance.com/en/support/faq/360002502072)). A tool that needs withdrawal permission for normal trading is a serious red flag.
+- [ ] **Revoke a leaked key first, clean up second.** Deleting it from a commit is not enough (see below). Binance also [recommends](https://www.binance.com/en/academy/articles/what-are-api-keys-and-security-types) deleting a key and creating a new one if it was pushed to git. GitGuardian's 2026 report found that 64% of leaked secrets confirmed valid in 2022 had still not been revoked in 2026 ([GitGuardian](https://blog.gitguardian.com/the-state-of-secrets-sprawl-2026-pr)).
+- [ ] **It is not just the exchange key.** Telegram bot tokens, dashboard passwords, JWT secrets and AI service keys follow the same rules.
+
+### 3. Git and GitHub
+
+- [ ] **Ignore every `.env` variant, not just `.env`.** Files like `.env.local` and `.env.production` do not match a plain `.env` rule. A leading `!` re-includes a file ([git docs](https://git-scm.com/docs/gitignore)), so the template stays committed:
+
+  ```gitignore
+  # Secrets: every .env variant, but keep the template
+  .env
+  .env.*
+  !.env.example
+  *.pem
+  *.key
+  secrets/
+  ```
+
+- [ ] **`.gitignore` does not protect a file that is already committed.** The [git docs](https://git-scm.com/docs/gitignore) say tracked files are not affected. Untrack it first with `git rm --cached .env`, then commit.
+- [ ] **Deleting in a later commit does not delete it from history.** The key stays in old commits, in forks and in other people's clones. [GitHub's guide](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository) also makes revoking or rotating the key the first step.
+- [ ] **Config files carry keys too.** In frameworks like Freqtrade the key and secret live in `config.json`. Leave those fields empty and pass the key through an environment variable (e.g. `FREQTRADE__EXCHANGE__KEY`, see [Freqtrade](https://www.freqtrade.io/en/stable/configuration/)). Look inside a config before you share it or screenshot it.
+- [ ] **Scan before you commit.** [gitleaks](https://github.com/gitleaks/gitleaks) as a pre-commit hook blocks a commit that contains a secret, and `gitleaks git -v .` scans the whole history. Turn on secret scanning in your repo settings on GitHub. Push protection for users is on by default and stops secrets from being pushed to public repos ([GitHub](https://docs.github.com/en/code-security/concepts/secret-security/push-protection)).
+- [ ] **If an AI assistant writes your code, read the diff before you commit.** GitGuardian's 2026 report counted 28.65 million new secrets leaked on public GitHub in 2025. Commits co-authored by an AI assistant leaked at about twice the overall rate, and 24,008 secrets turned up in MCP config files ([GitGuardian](https://blog.gitguardian.com/the-state-of-secrets-sprawl-2026/)). Do not paste a key into a prompt or an MCP config in plain text.
+
+### 4. Servers, containers and logs
+
+- [ ] **If you use Docker, write a `.dockerignore`.** `COPY . .` copies `.env` into the image. Deleting it on the next line does not help: the file stays in the earlier layer. Research cited by Truffle Security found secrets in about 9% of roughly 400,000 Docker Hub images ([Truffle Security](https://trufflesecurity.com/blog/how-secrets-leak-out-of-docker-images)). Put the lines above into `.dockerignore` too, and pass keys as environment variables at runtime.
+- [ ] **Never write keys to logs.** OWASP advises against logging access tokens, passwords and encryption keys directly ([OWASP Logging Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html)). Debug prints and request/response dumps are the usual leak.
+- [ ] **Careful with screen recordings and screen sharing.** An open `.env`, a key on a terminal or a commit message can be read in a video. Close those windows before you start recording.
+
+### 5. While it runs
+
+- [ ] **Put hard limits in code.** A maximum position size, a daily loss limit that stops the bot, and an alert when either one triggers.
+- [ ] **Have a way to stop it by hand.** You should be able to cancel open orders and shut the bot down with one command. Try it once on a paper account.
 
 ## Field notes: lessons from building bots
 
@@ -462,7 +500,8 @@ Changes to the list, newest first. Details are in the commit history.
 
 | Date | Change |
 |---|---|
-| 2026-12-04 | New look: brand-colour banner and part strips (light/dark mode), badges, "Start here", "Which tool should I pick?", a suggested-path diagram, collapsible long reference lists. No content changed. |
+| 2026-12-04 | Safety checklist expanded into five groups: fake trading-bot repos, `.env.*` and `.gitignore` traps, git history, config files, gitleaks, AI-assisted commits, Docker, logs. Every item is sourced. |
+| 2026-12-04 | New look: brand-colour banner and part strips (light/dark mode), badges, "Start here", "Which tool should I pick?", a suggested-path diagram with step notes, collapsible long reference lists. No list entries changed. |
 | 2026-12-04 | Full check: all 45 repos and 38 links re-checked. Updated PySR's new home (astroautomata/PySR), two last-commit dates and the UpsideOnly description. |
 | 2026-12-04 | Removed prediction-market platforms and related suggestions: they are blocked in Türkiye and treated as illegal betting there. |
 | 2026-12-04 | The main page is now Turkish; this English version moved to README.en.md. |

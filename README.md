@@ -6,7 +6,7 @@
   <a href="README.md"><img alt="Türkçe (ana sayfa)" src="https://img.shields.io/badge/T%C3%BCrk%C3%A7e-FF7200?style=for-the-badge"></a>
   <a href="README.en.md"><img alt="English" src="https://img.shields.io/badge/English-0E0F18?style=for-the-badge"></a>
   <br>
-  <img alt="45 GitHub repo" src="https://img.shields.io/badge/GitHub%20repo-45-FF7200?style=flat-square&labelColor=0E0F18">
+  <img alt="46 GitHub repo" src="https://img.shields.io/badge/GitHub%20repo-46-FF7200?style=flat-square&labelColor=0E0F18">
   <img alt="Son tam kontrol: 2026-12-04" src="https://img.shields.io/badge/son%20tam%20kontrol-2026--12--04-FF7200?style=flat-square&labelColor=0E0F18">
   <img alt="Lisans: CC0" src="https://img.shields.io/badge/lisans-CC0-FF7200?style=flat-square&labelColor=0E0F18">
 </p>
@@ -390,16 +390,54 @@ Backtest bir hipotezdir, kanıt değil. Para riske atmadan önce:
 
 ## Herhangi bir bot'u çalıştırmadan önce güvenlik kontrol listesi
 
-Trading bot'ları paraya ve API key'lere dokunduğu için kötü amaçlı yazılımların en sevdiği kılıflardan biri. Bu listeden (ya da başka bir yerden) bir şey çalıştırmadan önce:
+Trading bot'ları paraya ve API key'lere dokunur. Bu yüzden hem saldırganların en sevdiği kılıf, hem de küçük bir dikkatsizliğin en pahalıya patladığı yerdir. Liste beş gruba ayrıldı ve her maddede nedeni de yazıyor. Bu listedeki ya da başka bir yerdeki bir şeyi çalıştırmadan önce gözden geçir.
 
-- [ ] **Çalıştırmadan önce oku.** Kurulum script'lerine (`curl … | sh`, npm `postinstall` hook'ları, `setup.py`), açık issue'lara ve son commit'lere bak. Star satın alınabilir; bir repo'nun popüler olması güvenlik incelemesi yapıldığı anlamına gelmez.
-- [ ] **Bir bot'a asla seed phrase'ini ya da ana cüzdanının private key'ini verme.** Sadece kaybetmeyi göze alabileceğin parayı tutan ayrı bir cüzdan kullan.
-- [ ] **Borsa API key'lerini kilitle.** Sadece işlem izni, para çekme kapalı, borsa izin veriyorsa IP kısıtlaması, her bot için ayrı key. Sızdığından şüphelendiğin anda key'i iptal et.
-- [ ] **Gizli bilgileri git'ten uzak tut.** Key'leri `.gitignore`'da olan bir `.env` dosyasına koy, sadece isimleri içeren bir `.env.example` commit'le ve repo'larında GitHub'ın secret scanning ve push protection özelliklerini aç.
+### 1. Kodu çalıştırmadan önce
+
+- [ ] **Çalıştırmadan önce oku.** Kurulum script'lerine (`curl … | sh`, npm `postinstall` hook'ları, `setup.py`), açık issue'lara ve son commit'lere bak.
+- [ ] **Star, indirme sayısı ve YouTube anlatımı güvenlik kanıtı değildir.** Bunların hepsi sahte olabiliyor. Kaspersky'nin [GitVenom raporuna](https://securelist.com/gitvenom/115528/) göre saldırganlar yüzlerce sahte repo açtı; bunlardan biri Bitcoin cüzdanı yöneten bir Telegram bot'u gibi görünüyordu. SlowMist, Solana trading bot'u taklit eden bir reponun cüzdan bilgisi çaldığını [raporladı](https://cointelegraph.com/news/solana-trading-bot-github-malware-scam). Check Point de sahte star, şişirilmiş indirme sayısı ve YouTube videolarıyla güvenilir gösterilen trading araçları [buldu](https://www.helpnetsecurity.com/2026/06/19/fake-github-stars-crypto-stealing-malware/).
+- [ ] **Taklitlere dikkat et.** Adı bir harf değiştirilmiş paketler (typosquatting) ve kopyalanmış fork'lar yaygın. PyPI'daki `cryptoaitools` paketi çalışan bir trading bot'u gibi görünüp cüzdan boşaltıyordu ([Checkmarx](https://checkmarx.com/blog/cryptocurrency-enthusiasts-targeted-in-multi-vector-supply-chain-attack/)). Resmî repodan ve README'de yazan tam paket adıyla kur.
+- [ ] **Bağımlılıkların sürümünü sabitle.** `requirements.txt` içinde sürüm numarası yaz, mümkünse hash kontrolü kullan ([pip: secure installs](https://pip.pypa.io/en/stable/topics/secure-installs/)). Böylece bir paketin yeni ve zararlı sürümü sessizce kurulmaz.
 - [ ] **Güvenmediğin kodu izole et.** Container ya da sanal makinede, önce testnet ya da paper hesapta çalıştır.
-- [ ] **Taklitlere dikkat et.** Adı bir harf değiştirilmiş paketler (typosquatting) ve kopyalanmış fork'lar yaygın. Resmi repo'dan ve README'de yazan tam paket adıyla kur.
 - [ ] **"Bunu tarayıcı konsoluna yapıştır" bir uyarı işaretidir.** İsteyen araç gerçek olsa bile giriş yapılmış oturumunu karşı tarafa verebilir.
+
+### 2. Key'ler ve cüzdan
+
+- [ ] **Bir bot'a asla seed phrase'ini ya da ana cüzdanının private key'ini verme.** Sadece kaybetmeyi göze alabileceğin parayı tutan ayrı bir cüzdan kullan.
+- [ ] **Borsa API key'lerini kilitle.** Sadece işlem izni ver, para çekme kapalı olsun. IP kısıtlaması koy, her bot için ayrı key aç, borsa hesabında 2FA açık olsun. Bazı borsalar bunu zaten zorunlu tutuyor: Binance, IP kısıtlaması olmayan HMAC key'lere okuma dışında izin vermiyor ([Binance](https://www.binance.com/en/support/faq/360002502072)). Normal işlem için para çekme izni isteyen bir araç ciddi bir uyarı işaretidir.
+- [ ] **Sızan key'i önce iptal et, sonra temizle.** Commit'ten silmek yetmez (aşağıya bak). Binance de key git'e gittiyse silip yenisini oluşturmanı [öneriyor](https://www.binance.com/en/academy/articles/what-are-api-keys-and-security-types). GitGuardian'ın 2026 raporuna göre 2022'de geçerli olduğu doğrulanan sızıntıların %64'ü 2026'da hâlâ iptal edilmemişti ([GitGuardian](https://blog.gitguardian.com/the-state-of-secrets-sprawl-2026-pr)).
+- [ ] **Sadece borsa key'i değil, hepsi gizli bilgi.** Telegram bot token'ı, dashboard şifresi, JWT secret ve AI servis key'leri de aynı kurallara tabi.
+
+### 3. Git ve GitHub
+
+- [ ] **`.gitignore`'a sadece `.env` yazma, bütün varyasyonlarını yaz.** `.env.local` ve `.env.production` gibi dosyalar `.env` kuralına takılmaz. Baştaki `!` bir dosyayı geri dahil eder ([git belgesi](https://git-scm.com/docs/gitignore)); böylece şablon commit'lenmeye devam eder:
+
+  ```gitignore
+  # Gizli bilgiler: tüm .env varyasyonları, şablon hariç
+  .env
+  .env.*
+  !.env.example
+  *.pem
+  *.key
+  secrets/
+  ```
+
+- [ ] **`.gitignore` zaten commit'lenmiş dosyayı korumaz.** Git'in [belgesine](https://git-scm.com/docs/gitignore) göre takip edilen dosyalar bundan etkilenmez. Önce `git rm --cached .env` ile takipten çıkar, sonra commit'le.
+- [ ] **Sonraki commit'te silmek, geçmişten silmez.** Key eski commit'lerde, fork'larda ve başkalarının klonlarında kalır. GitHub'ın [belgesine](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository) göre de ilk adım key'i iptal etmek ya da yenilemek.
+- [ ] **Config dosyaları da key taşır.** Freqtrade gibi framework'lerde key ve secret `config.json` içinde duruyor. O alanları boş bırak ve key'i ortam değişkeniyle ver (örneğin `FREQTRADE__EXCHANGE__KEY`, bkz. [Freqtrade](https://www.freqtrade.io/en/stable/configuration/)). Config'i paylaşmadan ya da ekran görüntüsünü almadan önce içine bak.
+- [ ] **Commit'ten önce otomatik tarama kur.** [gitleaks](https://github.com/gitleaks/gitleaks) pre-commit hook olarak gizli bilgi içeren commit'i durdurur. `gitleaks git -v .` komutu da tüm geçmişi tarar. GitHub'da repo ayarlarından secret scanning'i aç. Kullanıcılar için push protection varsayılan olarak açık ve public repolara gizli bilgi gönderilmesini durduruyor ([GitHub](https://docs.github.com/en/code-security/concepts/secret-security/push-protection)).
+- [ ] **AI asistanıyla kod yazıyorsan commit'ten önce diff'i oku.** GitGuardian'ın 2026 raporuna göre public GitHub'da 2025'te 28,65 milyon yeni gizli bilgi sızdı. AI asistanının ortak yazar olduğu commit'lerde sızıntı oranı genel ortalamanın yaklaşık iki katıydı. MCP config dosyalarında da 24.008 gizli bilgi bulundu ([GitGuardian](https://blog.gitguardian.com/the-state-of-secrets-sprawl-2026/)). Key'i prompt'a ya da MCP config'ine düz yazma.
+
+### 4. Sunucu, container ve log'lar
+
+- [ ] **Docker kullanıyorsan `.dockerignore` yaz.** `COPY . .` komutu `.env`'i imajın içine kopyalar. Sonraki satırda silmek de işe yaramaz, dosya önceki katmanda kalır. Truffle Security'nin aktardığı bir araştırmada Docker Hub'daki yaklaşık 400.000 imajın %9'unda gizli bilgi bulundu ([Truffle Security](https://trufflesecurity.com/blog/how-secrets-leak-out-of-docker-images)). `.dockerignore`'a da yukarıdaki satırları ekle, key'i çalışma anında ortam değişkeniyle ver.
+- [ ] **Log'a key yazma.** OWASP; access token, şifre ve şifreleme anahtarlarının log'a doğrudan yazılmamasını öneriyor ([OWASP Logging Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html)). Debug print'leri ve istek/yanıt dökümleri en sık kaçak noktası.
+- [ ] **Ekran kaydı ve paylaşımda dikkat.** Açık bir `.env`, terminalde görünen bir key ya da bir commit mesajı videoda okunabilir. Kayda başlamadan önce o pencereleri kapat.
+
+### 5. Çalışırken
+
 - [ ] **Kodda kesin limitler koy.** Maksimum pozisyon büyüklüğü, bot'u durduran günlük kayıp limiti ve bunlardan biri tetiklendiğinde uyarı.
+- [ ] **Bot'u elle durdurabileceğin bir yol olsun.** Tek komutla açık emirleri iptal edip bot'u kapatabilmelisin. Bunu bir kez paper hesapta dene.
 
 ## Saha notları: bot geliştirirken öğrenilen dersler
 
@@ -462,7 +500,8 @@ Listedeki değişiklikler, en yenisi üstte. Ayrıntılar commit geçmişinde.
 
 | Tarih | Değişiklik |
 |---|---|
-| 2026-12-04 | Yeni görünüm: marka renklerinde banner ve bölüm şeritleri (açık/koyu mod), rozetler, "Buradan başla", "Hangi aracı seçmeli?", önerilen yol diyagramı, uzun referans listeleri açılır-kapanır. İçerik değişmedi. |
+| 2026-12-04 | Güvenlik kontrol listesi genişletildi ve beş gruba ayrıldı: sahte trading bot repoları, `.env.*` ve `.gitignore` tuzakları, git geçmişi, config dosyaları, gitleaks, AI asistanlı commit'ler, Docker, log'lar. Her madde kaynaklı. |
+| 2026-12-04 | Yeni görünüm: marka renklerinde banner ve bölüm şeritleri (açık/koyu mod), rozetler, "Buradan başla", "Hangi aracı seçmeli?", önerilen yol diyagramı ve adım açıklamaları, uzun referans listeleri açılır-kapanır. Liste kayıtları değişmedi. |
 | 2026-12-04 | Tam kontrol: 45 repo ve 38 link yeniden kontrol edildi. PySR'ın yeni adresi (astroautomata/PySR), iki son commit tarihi ve UpsideOnly açıklaması güncellendi. |
 | 2026-12-04 | Tahmin piyasası (prediction market) platformları ve bunlarla ilgili öneriler çıkarıldı: Türkiye'de erişime kapalılar ve yasa dışı bahis kapsamında değerlendiriliyorlar. |
 | 2026-12-04 | Ana sayfa Türkçe oldu; İngilizce sürüm artık [README.en.md](README.en.md). |
