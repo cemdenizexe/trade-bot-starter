@@ -239,7 +239,7 @@ Fikirden canlı bot'a giden yol yedi adım. **05 bir kapı:** geçemeyen fikir 0
 ## Borsa, broker ve veri API'leri
 
 <details>
-<summary>Listeyi aç (8 kayıt)</summary>
+<summary>Listeyi aç (9 kayıt)</summary>
 
 Tek satır kod yazmadan önce bilinmesi gereken resmi dokümanlar ve ücretsiz veri kaynakları.
 
@@ -250,6 +250,7 @@ Tek satır kod yazmadan önce bilinmesi gereken resmi dokümanlar ve ücretsiz v
 | [Bybit V5 API: all-liquidation akışı](https://bybit-exchange.github.io/docs/v5/websocket/public/all-liquidation) | Likidasyonların herkese açık WebSocket akışı |
 | [Hyperliquid API dokümanı](https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/websocket/subscriptions) | Hyperliquid perpetual borsasının REST ve WebSocket API'si |
 | [Alpaca](https://alpaca.markets/) | Trading API'si ve paper trading ortamı olan ABD hisse broker'ı; haberler dahil piyasa verisi API'si |
+| [MetaTrader 5 Python paketi](https://www.mql5.com/en/docs/python_metatrader5) ([PyPI](https://pypi.org/project/MetaTrader5/)) | MetaQuotes'un resmî paketi (MIT). Bilgisayarda çalışan MT5 terminaline bağlanır: mum ve tick verisi çeker, hesap ve pozisyonları okur, `order_send` ile emir gönderir. Veri, terminalin bağlı olduğu aracı kurumun sunucusundan gelir. Paket sadece Windows için dağıtılıyor; macOS ve Linux'ta Wine gerekir. |
 | [Massive (eski adıyla Polygon.io)](https://massive.com/) | Hisse, opsiyon, endeks, forex ve kripto için gerçek zamanlı ve geçmiş piyasa verisi. Polygon.io 30 Ekim 2025'te Massive adını aldı; `api.polygon.io` hâlâ `api.massive.com` ile birlikte çalışıyor. |
 | [SEC `company_tickers.json`](https://www.sec.gov/files/company_tickers.json) | Ticker → CIK eşlemesi; her EDGAR API çağrısında gereken anahtar |
 | [Telegram Bot API](https://core.telegram.org/bots/api) | Bot'tan telefona sinyal ve uyarı göndermenin en yaygın yolu |
@@ -500,6 +501,7 @@ Listedeki değişiklikler, en yenisi üstte. Ayrıntılar commit geçmişinde.
 
 | Tarih | Değişiklik |
 |---|---|
+| 2026-12-04 | Eklendi: MetaTrader 5 Python paketi (Borsa, broker ve veri API'leri). |
 | 2026-12-04 | Güvenlik kontrol listesi genişletildi ve beş gruba ayrıldı: sahte trading bot repoları, `.env.*` ve `.gitignore` tuzakları, git geçmişi, config dosyaları, gitleaks, AI asistanlı commit'ler, Docker, log'lar. Her madde kaynaklı. |
 | 2026-12-04 | Yeni görünüm: marka renklerinde banner ve bölüm şeritleri (açık/koyu mod), rozetler, "Buradan başla", "Hangi aracı seçmeli?", önerilen yol diyagramı ve adım açıklamaları, uzun referans listeleri açılır-kapanır. Liste kayıtları değişmedi. |
 | 2026-12-04 | Tam kontrol: 45 repo ve 38 link yeniden kontrol edildi. PySR'ın yeni adresi (astroautomata/PySR), iki son commit tarihi ve UpsideOnly açıklaması güncellendi. |

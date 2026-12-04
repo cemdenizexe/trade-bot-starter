@@ -239,7 +239,7 @@ A starting point in the list by need. Details are in the tables below.
 ## Exchange, broker and data APIs
 
 <details>
-<summary>Open the list (8 entries)</summary>
+<summary>Open the list (9 entries)</summary>
 
 Official documentation and free data endpoints worth knowing before you write a line of code.
 
@@ -250,6 +250,7 @@ Official documentation and free data endpoints worth knowing before you write a 
 | [Bybit V5 API: all-liquidation stream](https://bybit-exchange.github.io/docs/v5/websocket/public/all-liquidation) | Public WebSocket feed of liquidations |
 | [Hyperliquid API docs](https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/websocket/subscriptions) | REST and WebSocket API of the Hyperliquid perpetuals exchange |
 | [Alpaca](https://alpaca.markets/) | US stock broker with a trading API and a paper-trading environment; market data API including news |
+| [MetaTrader 5 Python package](https://www.mql5.com/en/docs/python_metatrader5) ([PyPI](https://pypi.org/project/MetaTrader5/)) | MetaQuotes' official package (MIT). It connects to an MT5 terminal running on the same computer: pulls bars and ticks, reads the account and positions, and sends orders with `order_send`. The data comes from the server of the broker the terminal is logged in to. Wheels are Windows-only; macOS and Linux need Wine. |
 | [Massive (formerly Polygon.io)](https://massive.com/) | Real-time and historical market data for stocks, options, indices, forex and crypto. Polygon.io was renamed Massive on 30 Oct 2025; `api.polygon.io` still works alongside `api.massive.com`. |
 | [SEC `company_tickers.json`](https://www.sec.gov/files/company_tickers.json) | Ticker → CIK mapping, the key you need for every EDGAR API call |
 | [Telegram Bot API](https://core.telegram.org/bots/api) | The usual way to push signals and alerts from a bot to your phone |
@@ -500,6 +501,7 @@ Changes to the list, newest first. Details are in the commit history.
 
 | Date | Change |
 |---|---|
+| 2026-12-04 | Added: the MetaTrader 5 Python package (Exchange, broker and data APIs). |
 | 2026-12-04 | Safety checklist expanded into five groups: fake trading-bot repos, `.env.*` and `.gitignore` traps, git history, config files, gitleaks, AI-assisted commits, Docker, logs. Every item is sourced. |
 | 2026-12-04 | New look: brand-colour banner and part strips (light/dark mode), badges, "Start here", "Which tool should I pick?", a suggested-path diagram with step notes, collapsible long reference lists. No list entries changed. |
 | 2026-12-04 | Full check: all 45 repos and 38 links re-checked. Updated PySR's new home (astroautomata/PySR), two last-commit dates and the UpsideOnly description. |
