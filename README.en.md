@@ -1,8 +1,17 @@
-# Trade Bot Starter
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/banner-en-dark.svg"><img alt="trade-bot-starter: A starting point for building your own trading bot" src="assets/banner-en-light.svg" width="100%"></picture>
+</p>
+
+<p align="center">
+  <a href="README.md"><img alt="Türkçe (main page)" src="https://img.shields.io/badge/T%C3%BCrk%C3%A7e-main%20page-0E0F18?style=for-the-badge&labelColor=0E0F18"></a>
+  <a href="README.en.md"><img alt="English (this page)" src="https://img.shields.io/badge/English-this%20page-FF7200?style=for-the-badge&labelColor=0E0F18"></a>
+  <br>
+  <img alt="45 GitHub repos" src="https://img.shields.io/badge/GitHub%20repos-45-FF7200?style=flat-square&labelColor=0E0F18">
+  <img alt="Last full check: 2026-12-04" src="https://img.shields.io/badge/last%20full%20check-2026--12--04-FF7200?style=flat-square&labelColor=0E0F18">
+  <img alt="License: CC0" src="https://img.shields.io/badge/license-CC0-FF7200?style=flat-square&labelColor=0E0F18">
+</p>
 
 A curated, hand-checked starting point for people who want to **build their own trading bot**: open-source frameworks, AI agent desks, backtesting and quant libraries, data sources, a 7-day learning path, and the validation habits that separate a real edge from a lucky backtest.
-
-🇹🇷 [Türkçe sürüm (ana sayfa)](README.md)
 
 > **Not financial advice.** Everything here is for learning and building. Most strategies lose money once fees, slippage and overfitting are accounted for. Paper-trade first, then risk only what you can afford to lose.
 
@@ -10,11 +19,40 @@ A curated, hand-checked starting point for people who want to **build their own 
 
 ---
 
+## Start here
+
+<table>
+<tr><th>I'm just starting</th><th>I have a bot, something is missing</th></tr>
+<tr><td>
+
+1. [Algo vs quant](#algo-trading-vs-quant-trading)
+2. [7-day learning plan](#learning-7-day-starter-plan)
+3. [Suggested path](#suggested-path)
+4. [Which tool should I pick?](#which-tool-should-i-pick)
+5. [Safety checklist](#safety-checklist-before-running-any-bot)
+
+</td><td>
+
+1. [Validation checklist](#validation-checklist)
+2. [Field notes](#field-notes-lessons-from-building-bots)
+3. [Where to find strategy ideas](#where-to-find-strategy-ideas)
+4. [AI agents and trading desks](#ai-agents-and-trading-desks)
+5. [Red flags](#red-flags-in-social-media-trading-content)
+
+</td></tr>
+</table>
+
 ## Contents
+
+**01 · Start**
 
 - [Algo trading vs quant trading](#algo-trading-vs-quant-trading)
 - [Suggested path](#suggested-path)
 - [Learning: 7-day starter plan](#learning-7-day-starter-plan)
+
+**02 · Tools**
+
+- [Which tool should I pick?](#which-tool-should-i-pick)
 - [Bot frameworks and execution engines](#bot-frameworks-and-execution-engines)
 - [Backtesting](#backtesting)
 - [AI agents and trading desks](#ai-agents-and-trading-desks)
@@ -23,19 +61,30 @@ A curated, hand-checked starting point for people who want to **build their own 
 - [Exchange connectivity and data libraries](#exchange-connectivity-and-data-libraries)
 - [Exchange, broker and data APIs](#exchange-broker-and-data-apis)
 - [Dashboards and terminals](#dashboards-and-terminals)
+
+**03 · Data and ideas**
+
 - [Market data websites](#market-data-websites)
 - [Where to find strategy ideas](#where-to-find-strategy-ideas)
 - [Papers and curated lists](#papers-and-curated-lists)
+
+**04 · Validate and stay safe**
+
 - [Validation checklist](#validation-checklist)
 - [Safety checklist before running any bot](#safety-checklist-before-running-any-bot)
 - [Field notes: lessons from building bots](#field-notes-lessons-from-building-bots)
 - [Red flags in social media trading content](#red-flags-in-social-media-trading-content)
+
+**05 · Extras**
+
 - [Project ideas](#project-ideas)
 - [License notes](#license-notes)
 - [Updates](#updates)
 - [Contributing](#contributing)
 
 ---
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/part1-en-dark.svg"><img alt="01/05 Start" src="assets/part1-en-light.svg" width="100%"></picture>
 
 ## Algo trading vs quant trading
 
@@ -51,6 +100,17 @@ Most resources fall into one of two jobs:
 **Data** feeds both. A bot needs both halves: perfect execution of a rule with no edge still loses money, and a real edge with broken execution never gets captured.
 
 ## Suggested path
+
+```mermaid
+flowchart LR
+  A[Learn] --> B[Pick a market] --> C[Get data] --> D[Find an idea, backtest it] --> E{Passes<br/>validation?}
+  E -- No --> D
+  E -- Yes --> F[Paper trade] --> G[Go live small]
+  classDef step fill:#0E0F18,stroke:#FF7200,color:#F4F1EA
+  classDef gate fill:#FF7200,stroke:#FF7200,color:#0E0F18
+  class A,B,C,D,F,G step
+  class E gate
+```
 
 1. **Learn the basics.** Use the 7-day plan below.
 2. **Pick your market.** Crypto (24/7, easy API access) or US stocks (broker needed).
@@ -75,6 +135,23 @@ Most resources fall into one of two jobs:
 > ⚠️ The freeCodeCamp course uses the **IEX Cloud** API, which was shut down on 31 Aug 2024. Swap in another data source (e.g. yfinance for prototyping, or your broker's API) when you follow along.
 
 ---
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/part2-en-dark.svg"><img alt="02/05 Tools" src="assets/part2-en-light.svg" width="100%"></picture>
+
+## Which tool should I pick?
+
+A starting point in the list by need. Details are in the tables below.
+
+| You want | Look at |
+|---|---|
+| A crypto bot: one tool from backtest to live trading | [Freqtrade](https://github.com/freqtrade/freqtrade) |
+| A crypto bot with a web UI and ready-made strategies | [OctoBot](https://github.com/Drakkar-Software/OctoBot) |
+| Stocks and crypto, with broker integrations | [Lumibot](https://github.com/Lumiwealth/lumibot), [LEAN](https://github.com/QuantConnect/Lean) |
+| The same strategy code in backtest and live | [NautilusTrader](https://github.com/nautechsystems/nautilus_trader) |
+| Scanning many parameter combinations fast | [vectorbt](https://github.com/polakowo/vectorbt) |
+| Market making and arbitrage | [Hummingbot](https://github.com/hummingbot/hummingbot) |
+| HFT backtesting that models queue position and latency | [hftbacktest](https://github.com/nkaz001/hftbacktest) |
+| Research and decisions with AI agents | [AI agents and trading desks](#ai-agents-and-trading-desks) |
 
 ## Bot frameworks and execution engines
 
@@ -116,6 +193,9 @@ Most resources fall into one of two jobs:
 
 ## Machine learning, RL and forecasting
 
+<details>
+<summary>Open the list (4 entries)</summary>
+
 | Project | What it does | License | Last commit |
 |---|---|---|---|
 | [microsoft/qlib](https://github.com/microsoft/qlib) | AI-oriented quant research platform: data, factors, models and backtests in one pipeline | MIT | 2026-10-08 |
@@ -123,7 +203,12 @@ Most resources fall into one of two jobs:
 | [tensortrade-org/tensortrade](https://github.com/tensortrade-org/tensortrade) | Train RL agents to trade ("can they beat buy-and-hold?") | Apache-2.0 | 2026-02-09 |
 | [shiyu-coder/Kronos](https://github.com/shiyu-coder/Kronos) | Foundation model that tokenizes candlesticks and forecasts the next ones, the way an LLM predicts the next word. A research model, not a signal. | MIT | 2026-04-13 |
 
+</details>
+
 ## Quant research and statistics
+
+<details>
+<summary>Open the list (5 entries)</summary>
 
 | Project | What it does | License | Last commit |
 |---|---|---|---|
@@ -133,7 +218,12 @@ Most resources fall into one of two jobs:
 | [astroautomata/PySR](https://github.com/astroautomata/PySR) | Symbolic regression: searches for the formula itself that fits your data | Apache-2.0 | 2026-11-23 |
 | [X-DataInitiative/tick](https://github.com/X-DataInitiative/tick) | Time-dependent statistical models, notably Hawkes processes (events that trigger more events, e.g. order flow) | BSD-3-Clause | 2026-11-10 |
 
+</details>
+
 ## Exchange connectivity and data libraries
+
+<details>
+<summary>Open the list (7 entries)</summary>
 
 | Project | What it does | License | Last commit |
 |---|---|---|---|
@@ -145,7 +235,12 @@ Most resources fall into one of two jobs:
 | [TA-Lib/ta-lib-python](https://github.com/TA-Lib/ta-lib-python) | Python wrapper for TA-Lib: 150+ technical indicators implemented in C | BSD-2-Clause | 2026-11-27 |
 | [lit26/finvizfinance](https://github.com/lit26/finvizfinance) | FinViz data: screener, fundamentals, insider trades, news. ⚠️ Unofficial scraper. | MIT | 2026-11-18 |
 
+</details>
+
 ## Exchange, broker and data APIs
+
+<details>
+<summary>Open the list (8 entries)</summary>
 
 Official documentation and free data endpoints worth knowing before you write a line of code.
 
@@ -162,7 +257,12 @@ Official documentation and free data endpoints worth knowing before you write a 
 
 > **Data-format traps found the hard way:** in Binance `aggTrades`, `is_buyer_maker=true` means the **seller** was the aggressor; header rows exist in recent archive files but not in older ones; spot data timestamps switch from milliseconds to microseconds from 1 Jan 2025 onwards; and timestamp conventions in the futures `metrics` files differ between files, which can silently leak future data into open-interest features. In Bybit's liquidation stream, the side field is the side of the **liquidated position**, the opposite convention to Binance's order side.
 
+</details>
+
 ## Dashboards and terminals
+
+<details>
+<summary>Open the list (4 entries)</summary>
 
 | Project | What it does | License | Last commit |
 |---|---|---|---|
@@ -171,9 +271,16 @@ Official documentation and free data endpoints worth knowing before you write a 
 | [Fincept-Corporation/FinceptTerminal](https://github.com/Fincept-Corporation/FinceptTerminal) | Open-source financial terminal; a paid Enterprise edition also exists | AGPL-3.0 | 2026-11-19 |
 | [cvxv666/fomo-robinhood-radar](https://github.com/cvxv666/fomo-robinhood-radar) | Finds fomo.family traders worth watching on Robinhood Chain and labels signals FOLLOW / WATCH / DROP. ⚠️ Its deployment asks you to export your browser session to a server: understand those scripts before running them. | MIT | 2026-10-06 |
 
+</details>
+
 ---
 
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/part3-en-dark.svg"><img alt="03/05 Data and ideas" src="assets/part3-en-light.svg" width="100%"></picture>
+
 ## Market data websites
+
+<details>
+<summary>Open the list (17 entries)</summary>
 
 ### Stocks, macro, fundamentals
 
@@ -208,6 +315,8 @@ Official documentation and free data endpoints worth knowing before you write a 
 | [Invo](https://app.invoapp.com/) | Social and copy trading on DEX perpetuals |
 
 > These are listed for discovery, not endorsement. Read the terms and risks before connecting any account or funds.
+
+</details>
 
 ## Where to find strategy ideas
 
@@ -261,6 +370,8 @@ filetype:pdf "mean reversion" "trading strategy" site:edu after:2024-01-01
   - Before trading any of these, check the paper's own holding period against your costs: many intraday effects are smaller than a retail round trip.
 
 ---
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/part4-en-dark.svg"><img alt="04/05 Validate and stay safe" src="assets/part4-en-light.svg" width="100%"></picture>
 
 ## Validation checklist
 
@@ -321,6 +432,8 @@ Hard-won lessons from real bot projects. Each one cost days to learn.
 
 ---
 
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/part5-en-dark.svg"><img alt="05/05 Extras" src="assets/part5-en-light.svg" width="100%"></picture>
+
 ## Project ideas
 
 Portfolio-grade projects that teach real quant skills:
@@ -350,6 +463,7 @@ Changes to the list, newest first. Details are in the commit history.
 
 | Date | Change |
 |---|---|
+| 2026-12-04 | New look: brand-colour banner and part strips (light/dark mode), badges, "Start here", "Which tool should I pick?", a suggested-path diagram, collapsible long reference lists. No content changed. |
 | 2026-12-04 | Full check: all 45 repos and 38 links re-checked. Updated PySR's new home (astroautomata/PySR), two last-commit dates and the UpsideOnly description. |
 | 2026-12-04 | Removed prediction-market platforms and related suggestions: they are blocked in Türkiye and treated as illegal betting there. |
 | 2026-12-04 | The main page is now Turkish; this English version moved to README.en.md. |

@@ -1,8 +1,17 @@
-# Trade Bot Starter
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/banner-tr-dark.svg"><img alt="trade-bot-starter: Trading bot yapacaklar için başlangıç noktası" src="assets/banner-tr-light.svg" width="100%"></picture>
+</p>
+
+<p align="center">
+  <a href="README.md"><img alt="Türkçe (ana sayfa)" src="https://img.shields.io/badge/T%C3%BCrk%C3%A7e-ana%20sayfa-FF7200?style=for-the-badge&labelColor=0E0F18"></a>
+  <a href="README.en.md"><img alt="English" src="https://img.shields.io/badge/English-README.en.md-0E0F18?style=for-the-badge&labelColor=0E0F18"></a>
+  <br>
+  <img alt="45 GitHub repo" src="https://img.shields.io/badge/GitHub%20repo-45-FF7200?style=flat-square&labelColor=0E0F18">
+  <img alt="Son tam kontrol: 2026-12-04" src="https://img.shields.io/badge/son%20tam%20kontrol-2026--12--04-FF7200?style=flat-square&labelColor=0E0F18">
+  <img alt="Lisans: CC0" src="https://img.shields.io/badge/lisans-CC0-FF7200?style=flat-square&labelColor=0E0F18">
+</p>
 
 **Kendi trading bot'unu yapmak isteyenler** için elle kontrol edilmiş bir başlangıç noktası: açık kaynak framework'ler, AI ajan desk'leri, backtest ve quant kütüphaneleri, veri kaynakları, 7 günlük öğrenme planı ve gerçek bir edge'i şanslı bir backtest'ten ayıran doğrulama alışkanlıkları.
-
-🇬🇧 [English version](README.en.md)
 
 > **Yatırım tavsiyesi değildir.** Buradaki her şey öğrenmek ve geliştirmek içindir. Komisyon, slippage ve overfit hesaba katıldığında stratejilerin çoğu para kaybettirir. Önce paper trading yap, sonra sadece kaybetmeyi göze alabileceğin parayı riske at.
 
@@ -10,11 +19,40 @@
 
 ---
 
+## Buradan başla
+
+<table>
+<tr><th>Yeni başlıyorum</th><th>Botum var, eksiklerim var</th></tr>
+<tr><td>
+
+1. [Algo ve quant farkı](#algo-trading-ve-quant-trading-farkı)
+2. [7 günlük öğrenme planı](#öğrenme-7-günlük-başlangıç-planı)
+3. [Önerilen yol](#önerilen-yol)
+4. [Hangi aracı seçmeli?](#hangi-aracı-seçmeli)
+5. [Güvenlik kontrol listesi](#herhangi-bir-botu-çalıştırmadan-önce-güvenlik-kontrol-listesi)
+
+</td><td>
+
+1. [Doğrulama kontrol listesi](#doğrulama-kontrol-listesi)
+2. [Saha notları](#saha-notları-bot-geliştirirken-öğrenilen-dersler)
+3. [Strateji fikirleri nerede bulunur](#strateji-fikirleri-nerede-bulunur)
+4. [AI ajanları ve trading desk'leri](#ai-ajanları-ve-trading-deskleri)
+5. [Uyarı işaretleri](#sosyal-medyadaki-trading-içeriklerinde-uyarı-işaretleri)
+
+</td></tr>
+</table>
+
 ## İçindekiler
+
+**01 · Başla**
 
 - [Algo trading ve quant trading farkı](#algo-trading-ve-quant-trading-farkı)
 - [Önerilen yol](#önerilen-yol)
 - [Öğrenme: 7 günlük başlangıç planı](#öğrenme-7-günlük-başlangıç-planı)
+
+**02 · Araçlar**
+
+- [Hangi aracı seçmeli?](#hangi-aracı-seçmeli)
 - [Bot framework'leri ve execution motorları](#bot-frameworkleri-ve-execution-motorları)
 - [Backtest](#backtest)
 - [AI ajanları ve trading desk'leri](#ai-ajanları-ve-trading-deskleri)
@@ -23,19 +61,30 @@
 - [Borsa bağlantısı ve veri kütüphaneleri](#borsa-bağlantısı-ve-veri-kütüphaneleri)
 - [Borsa, broker ve veri API'leri](#borsa-broker-ve-veri-apileri)
 - [Dashboard'lar ve terminaller](#dashboardlar-ve-terminaller)
+
+**03 · Veri ve fikirler**
+
 - [Piyasa verisi siteleri](#piyasa-verisi-siteleri)
 - [Strateji fikirleri nerede bulunur](#strateji-fikirleri-nerede-bulunur)
 - [Makaleler ve derleme listeler](#makaleler-ve-derleme-listeler)
+
+**04 · Doğrula ve korun**
+
 - [Doğrulama kontrol listesi](#doğrulama-kontrol-listesi)
 - [Herhangi bir bot'u çalıştırmadan önce güvenlik kontrol listesi](#herhangi-bir-botu-çalıştırmadan-önce-güvenlik-kontrol-listesi)
 - [Saha notları: bot geliştirirken öğrenilen dersler](#saha-notları-bot-geliştirirken-öğrenilen-dersler)
 - [Sosyal medyadaki trading içeriklerinde uyarı işaretleri](#sosyal-medyadaki-trading-içeriklerinde-uyarı-işaretleri)
+
+**05 · Ekler**
+
 - [Proje fikirleri](#proje-fikirleri)
 - [Lisans notları](#lisans-notları)
 - [Güncellemeler](#güncellemeler)
 - [Katkıda bulunma](#katkıda-bulunma)
 
 ---
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/part1-tr-dark.svg"><img alt="01/05 Başla" src="assets/part1-tr-light.svg" width="100%"></picture>
 
 ## Algo trading ve quant trading farkı
 
@@ -51,6 +100,17 @@ Kaynakların çoğu iki işten birine hizmet eder:
 İkisini de **veri** besler. Bir bot'un iki yarıya da ihtiyacı var: Edge'i olmayan bir kuralı kusursuz uygulamak yine para kaybettirir; gerçek bir edge de bozuk execution ile asla yakalanamaz.
 
 ## Önerilen yol
+
+```mermaid
+flowchart LR
+  A[Öğren] --> B[Piyasa seç] --> C[Veri topla] --> D[Fikir bul, backtest et] --> E{Doğrulamadan<br/>geçti mi?}
+  E -- Hayır --> D
+  E -- Evet --> F[Paper trading] --> G[Küçük başla]
+  classDef step fill:#0E0F18,stroke:#FF7200,color:#F4F1EA
+  classDef gate fill:#FF7200,stroke:#FF7200,color:#0E0F18
+  class A,B,C,D,F,G step
+  class E gate
+```
 
 1. **Temelleri öğren.** Aşağıdaki 7 günlük planı kullan.
 2. **Piyasanı seç.** Kripto (7/24, kolay API erişimi) ya da ABD hisseleri (broker gerekir).
@@ -75,6 +135,23 @@ Kaynakların çoğu iki işten birine hizmet eder:
 > ⚠️ freeCodeCamp kursu, 31 Ağustos 2024'te kapanan **IEX Cloud** API'sini kullanıyor. Takip ederken başka bir veri kaynağına geç (prototip için yfinance ya da broker'ının API'si).
 
 ---
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/part2-tr-dark.svg"><img alt="02/05 Araçlar" src="assets/part2-tr-light.svg" width="100%"></picture>
+
+## Hangi aracı seçmeli?
+
+İhtiyacına göre listeden başlangıç noktası. Ayrıntılar aşağıdaki tablolarda.
+
+| İhtiyacın | Bak |
+|---|---|
+| Kripto bot'u: backtest'ten canlı işleme tek araç | [Freqtrade](https://github.com/freqtrade/freqtrade) |
+| Web arayüzlü, hazır stratejili kripto bot'u | [OctoBot](https://github.com/Drakkar-Software/OctoBot) |
+| Hisse ve kripto, broker entegrasyonlarıyla | [Lumibot](https://github.com/Lumiwealth/lumibot), [LEAN](https://github.com/QuantConnect/Lean) |
+| Backtest'te ve canlıda aynı strateji kodu | [NautilusTrader](https://github.com/nautechsystems/nautilus_trader) |
+| Çok sayıda parametreyi hızlıca taramak | [vectorbt](https://github.com/polakowo/vectorbt) |
+| Market making ve arbitraj | [Hummingbot](https://github.com/hummingbot/hummingbot) |
+| Emir kuyruğunu ve gecikmeyi modelleyen HFT backtest'i | [hftbacktest](https://github.com/nkaz001/hftbacktest) |
+| AI ajanlarıyla araştırma ve karar süreci | [AI ajanları ve trading desk'leri](#ai-ajanları-ve-trading-deskleri) |
 
 ## Bot framework'leri ve execution motorları
 
@@ -116,6 +193,9 @@ Kaynakların çoğu iki işten birine hizmet eder:
 
 ## Makine öğrenmesi, RL ve tahmin
 
+<details>
+<summary>Listeyi aç (4 kayıt)</summary>
+
 | Proje | Ne yapar | Lisans | Son commit |
 |---|---|---|---|
 | [microsoft/qlib](https://github.com/microsoft/qlib) | AI odaklı quant araştırma platformu: veri, faktörler, modeller ve backtest tek pipeline'da | MIT | 2026-10-08 |
@@ -123,7 +203,12 @@ Kaynakların çoğu iki işten birine hizmet eder:
 | [tensortrade-org/tensortrade](https://github.com/tensortrade-org/tensortrade) | RL ajanlarını trading için eğit ("al ve tut stratejisini yenebilirler mi?") | Apache-2.0 | 2026-02-09 |
 | [shiyu-coder/Kronos](https://github.com/shiyu-coder/Kronos) | Mumları token'a çevirip sonrakileri tahmin eden foundation model; bir LLM'in sonraki kelimeyi tahmin etmesi gibi. Araştırma modelidir, sinyal değil. | MIT | 2026-04-13 |
 
+</details>
+
 ## Quant araştırma ve istatistik
+
+<details>
+<summary>Listeyi aç (5 kayıt)</summary>
 
 | Proje | Ne yapar | Lisans | Son commit |
 |---|---|---|---|
@@ -133,7 +218,12 @@ Kaynakların çoğu iki işten birine hizmet eder:
 | [astroautomata/PySR](https://github.com/astroautomata/PySR) | Symbolic regression: verine uyan formülün kendisini arar | Apache-2.0 | 2026-11-23 |
 | [X-DataInitiative/tick](https://github.com/X-DataInitiative/tick) | Zamana bağlı istatistiksel modeller, özellikle Hawkes process (olayların başka olayları tetiklemesi, örneğin order flow) | BSD-3-Clause | 2026-11-10 |
 
+</details>
+
 ## Borsa bağlantısı ve veri kütüphaneleri
+
+<details>
+<summary>Listeyi aç (7 kayıt)</summary>
 
 | Proje | Ne yapar | Lisans | Son commit |
 |---|---|---|---|
@@ -145,7 +235,12 @@ Kaynakların çoğu iki işten birine hizmet eder:
 | [TA-Lib/ta-lib-python](https://github.com/TA-Lib/ta-lib-python) | TA-Lib için Python arayüzü: C ile yazılmış 150'den fazla teknik indikatör | BSD-2-Clause | 2026-11-27 |
 | [lit26/finvizfinance](https://github.com/lit26/finvizfinance) | FinViz verisi: tarama, fundamental, insider işlemleri, haberler. ⚠️ Resmi olmayan kazıyıcı. | MIT | 2026-11-18 |
 
+</details>
+
 ## Borsa, broker ve veri API'leri
+
+<details>
+<summary>Listeyi aç (8 kayıt)</summary>
 
 Tek satır kod yazmadan önce bilinmesi gereken resmi dokümanlar ve ücretsiz veri kaynakları.
 
@@ -162,7 +257,12 @@ Tek satır kod yazmadan önce bilinmesi gereken resmi dokümanlar ve ücretsiz v
 
 > **Zor yoldan öğrenilmiş veri formatı tuzakları:** Binance `aggTrades`'te `is_buyer_maker=true`, agresif tarafın **satıcı** olduğu anlamına gelir; başlık satırları yeni arşiv dosyalarında var, eskilerde yok; spot verisinde zaman damgaları 1 Ocak 2025'ten itibaren milisaniyeden mikrosaniyeye geçiyor; futures `metrics` dosyalarında zaman damgası kuralları dosyadan dosyaya değişiyor ve bu, open interest feature'larına sessizce gelecek verisi sızdırabilir. Bybit likidasyon akışında taraf alanı **likide edilen pozisyonun** tarafıdır; Binance'teki emir tarafının tam tersi.
 
+</details>
+
 ## Dashboard'lar ve terminaller
+
+<details>
+<summary>Listeyi aç (4 kayıt)</summary>
 
 | Proje | Ne yapar | Lisans | Son commit |
 |---|---|---|---|
@@ -171,9 +271,16 @@ Tek satır kod yazmadan önce bilinmesi gereken resmi dokümanlar ve ücretsiz v
 | [Fincept-Corporation/FinceptTerminal](https://github.com/Fincept-Corporation/FinceptTerminal) | Açık kaynak finans terminali; ücretli bir Enterprise sürümü de var | AGPL-3.0 | 2026-11-19 |
 | [cvxv666/fomo-robinhood-radar](https://github.com/cvxv666/fomo-robinhood-radar) | Robinhood Chain'de takip etmeye değer fomo.family trader'larını bulur, sinyalleri FOLLOW / WATCH / DROP olarak etiketler. ⚠️ Kurulumu tarayıcı oturumunu bir sunucuya aktarmanı istiyor: o script'leri anlamadan çalıştırma. | MIT | 2026-10-06 |
 
+</details>
+
 ---
 
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/part3-tr-dark.svg"><img alt="03/05 Veri ve fikirler" src="assets/part3-tr-light.svg" width="100%"></picture>
+
 ## Piyasa verisi siteleri
+
+<details>
+<summary>Listeyi aç (17 kayıt)</summary>
 
 ### Hisse, makro, fundamental
 
@@ -208,6 +315,8 @@ Tek satır kod yazmadan önce bilinmesi gereken resmi dokümanlar ve ücretsiz v
 | [Invo](https://app.invoapp.com/) | DEX perpetual'larında sosyal ve copy trading |
 
 > Bunlar keşif için listelendi, tavsiye değil. Herhangi bir hesap ya da para bağlamadan önce koşulları ve riskleri oku.
+
+</details>
 
 ## Strateji fikirleri nerede bulunur
 
@@ -261,6 +370,8 @@ filetype:pdf "mean reversion" "trading strategy" site:edu after:2024-01-01
   - Bunlardan herhangi biriyle işlem yapmadan önce makalenin kendi elde tutma süresini maliyetlerinle karşılaştır: gün içi etkilerin çoğu bireysel yatırımcının gidiş-dönüş maliyetinden küçük.
 
 ---
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/part4-tr-dark.svg"><img alt="04/05 Doğrula ve korun" src="assets/part4-tr-light.svg" width="100%"></picture>
 
 ## Doğrulama kontrol listesi
 
@@ -321,6 +432,8 @@ Gerçek bot projelerinden, zor yoldan öğrenilmiş dersler. Her biri günlere m
 
 ---
 
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/part5-tr-dark.svg"><img alt="05/05 Ekler" src="assets/part5-tr-light.svg" width="100%"></picture>
+
 ## Proje fikirleri
 
 Gerçek quant becerileri öğreten, portfolyoya konabilecek projeler:
@@ -350,6 +463,7 @@ Listedeki değişiklikler, en yenisi üstte. Ayrıntılar commit geçmişinde.
 
 | Tarih | Değişiklik |
 |---|---|
+| 2026-12-04 | Yeni görünüm: marka renklerinde banner ve bölüm şeritleri (açık/koyu mod), rozetler, "Buradan başla", "Hangi aracı seçmeli?", önerilen yol diyagramı, uzun referans listeleri açılır-kapanır. İçerik değişmedi. |
 | 2026-12-04 | Tam kontrol: 45 repo ve 38 link yeniden kontrol edildi. PySR'ın yeni adresi (astroautomata/PySR), iki son commit tarihi ve UpsideOnly açıklaması güncellendi. |
 | 2026-12-04 | Tahmin piyasası (prediction market) platformları ve bunlarla ilgili öneriler çıkarıldı: Türkiye'de erişime kapalılar ve yasa dışı bahis kapsamında değerlendiriliyorlar. |
 | 2026-12-04 | Ana sayfa Türkçe oldu; İngilizce sürüm artık [README.en.md](README.en.md). |
