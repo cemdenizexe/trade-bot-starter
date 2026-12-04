@@ -3,8 +3,8 @@
 </p>
 
 <p align="center">
-  <a href="README.md"><img alt="Türkçe (main page)" src="https://img.shields.io/badge/T%C3%BCrk%C3%A7e-main%20page-0E0F18?style=for-the-badge&labelColor=0E0F18"></a>
-  <a href="README.en.md"><img alt="English (this page)" src="https://img.shields.io/badge/English-this%20page-FF7200?style=for-the-badge&labelColor=0E0F18"></a>
+  <a href="README.md"><img alt="Türkçe (main page)" src="https://img.shields.io/badge/T%C3%BCrk%C3%A7e-0E0F18?style=for-the-badge"></a>
+  <a href="README.en.md"><img alt="English (this page)" src="https://img.shields.io/badge/English-FF7200?style=for-the-badge"></a>
   <br>
   <img alt="45 GitHub repos" src="https://img.shields.io/badge/GitHub%20repos-45-FF7200?style=flat-square&labelColor=0E0F18">
   <img alt="Last full check: 2026-12-04" src="https://img.shields.io/badge/last%20full%20check-2026--12--04-FF7200?style=flat-square&labelColor=0E0F18">
@@ -102,14 +102,23 @@ Most resources fall into one of two jobs:
 ## Suggested path
 
 ```mermaid
-flowchart LR
-  A[Learn] --> B[Pick a market] --> C[Get data] --> D[Find an idea, backtest it] --> E{Passes<br/>validation?}
+flowchart TB
+  subgraph R1[" "]
+    direction LR
+    A[Learn] --> B[Pick a market] --> C[Get data] --> D[Find an idea, backtest it]
+  end
+  subgraph R2[" "]
+    direction LR
+    E{Passes<br/>validation?} -- Yes --> F[Paper trade] --> G[Go live small]
+  end
+  D --> E
   E -- No --> D
-  E -- Yes --> F[Paper trade] --> G[Go live small]
   classDef step fill:#0E0F18,stroke:#FF7200,color:#F4F1EA
   classDef gate fill:#FF7200,stroke:#FF7200,color:#0E0F18
   class A,B,C,D,F,G step
   class E gate
+  style R1 fill:none,stroke:none
+  style R2 fill:none,stroke:none
 ```
 
 1. **Learn the basics.** Use the 7-day plan below.

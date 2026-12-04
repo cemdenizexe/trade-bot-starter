@@ -3,8 +3,8 @@
 </p>
 
 <p align="center">
-  <a href="README.md"><img alt="Türkçe (ana sayfa)" src="https://img.shields.io/badge/T%C3%BCrk%C3%A7e-ana%20sayfa-FF7200?style=for-the-badge&labelColor=0E0F18"></a>
-  <a href="README.en.md"><img alt="English" src="https://img.shields.io/badge/English-README.en.md-0E0F18?style=for-the-badge&labelColor=0E0F18"></a>
+  <a href="README.md"><img alt="Türkçe (ana sayfa)" src="https://img.shields.io/badge/T%C3%BCrk%C3%A7e-FF7200?style=for-the-badge"></a>
+  <a href="README.en.md"><img alt="English" src="https://img.shields.io/badge/English-0E0F18?style=for-the-badge"></a>
   <br>
   <img alt="45 GitHub repo" src="https://img.shields.io/badge/GitHub%20repo-45-FF7200?style=flat-square&labelColor=0E0F18">
   <img alt="Son tam kontrol: 2026-12-04" src="https://img.shields.io/badge/son%20tam%20kontrol-2026--12--04-FF7200?style=flat-square&labelColor=0E0F18">
@@ -102,14 +102,23 @@ Kaynakların çoğu iki işten birine hizmet eder:
 ## Önerilen yol
 
 ```mermaid
-flowchart LR
-  A[Öğren] --> B[Piyasa seç] --> C[Veri topla] --> D[Fikir bul, backtest et] --> E{Doğrulamadan<br/>geçti mi?}
+flowchart TB
+  subgraph R1[" "]
+    direction LR
+    A[Öğren] --> B[Piyasa seç] --> C[Veri topla] --> D[Fikir bul, backtest et]
+  end
+  subgraph R2[" "]
+    direction LR
+    E{Doğrulamadan<br/>geçti mi?} -- Evet --> F[Paper trading] --> G[Küçük başla]
+  end
+  D --> E
   E -- Hayır --> D
-  E -- Evet --> F[Paper trading] --> G[Küçük başla]
   classDef step fill:#0E0F18,stroke:#FF7200,color:#F4F1EA
   classDef gate fill:#FF7200,stroke:#FF7200,color:#0E0F18
   class A,B,C,D,F,G step
   class E gate
+  style R1 fill:none,stroke:none
+  style R2 fill:none,stroke:none
 ```
 
 1. **Temelleri öğren.** Aşağıdaki 7 günlük planı kullan.
