@@ -110,12 +110,12 @@ flowchart TB
   subgraph R2[" "]
     direction LR
     E{Doğrulamadan<br/>geçti mi?} -- Evet --> F[Paper trading] --> G[Küçük başla]
+    E -- Hayır --> H[Fikre geri dön]
   end
-  D --> E
-  E -- Hayır --> D
+  R1 --> R2
   classDef step fill:#0E0F18,stroke:#FF7200,color:#F4F1EA
   classDef gate fill:#FF7200,stroke:#FF7200,color:#0E0F18
-  class A,B,C,D,F,G step
+  class A,B,C,D,F,G,H step
   class E gate
   style R1 fill:none,stroke:none
   style R2 fill:none,stroke:none
